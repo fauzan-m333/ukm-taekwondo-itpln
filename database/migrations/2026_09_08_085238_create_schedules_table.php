@@ -13,12 +13,26 @@ return new class extends Migration
     {
         Schema::create('schedules', function (Blueprint $table) {
             $table->id();
-            $table->string('day');
-            $table->time('start_time');
-            $table->time('end_time');
-            $table->string('activity');
-            $table->string('location')->nullable();
-            $table->text('description')->nullable();
+
+            // Representasi hari:
+            // 1 = Senin
+            // 2 = Selasa
+            // 3 = Rabu
+            // 4 = Kamis
+            // 5 = Jumat
+            // 6 = Sabtu
+            // 7 = Minggu
+            $table->unsignedTinyInteger('day_of_week');
+
+            $table->time('time_start');
+            $table->time('time_end');
+
+            $table->string('location');
+
+            $table->text('notes')->nullable();
+
+            $table->boolean('is_active')->default(true);
+
             $table->timestamps();
         });
     }
