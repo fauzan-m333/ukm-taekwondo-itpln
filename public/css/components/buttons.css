@@ -1,0 +1,41 @@
+/* ========================================
+   BUTTONS
+======================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 32px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primary {
+    background: #d32f2f; /* Merah Taekwondo */
+    color: white;
+}
+.btn-primary:hover { background: #b71c1c; transform: translateY(-2px); }
+
+.btn-secondary {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+}
+.btn-secondary:hover { background: white; color: #111; }
+
+.btn-dark {
+    background: #111;
+    color: white;
+}
+.btn-dark:hover { background: #333; }
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid #ddd;
+    color: #111;
+}
+.btn-outline:hover { border-color: #111; }

@@ -1,0 +1,24 @@
+/* ========================================
+   MAIN CSS - TAEKWONDO ITPLN
+======================================== */
+
+/* 1. Base Styles */
+@import url('base/reset.css');
+@import url('base/typography.css');
+
+/* 2. Layout */
+@import url('layout/header.css');
+@import url('layout/footer.css');
+
+/* 3. Components */
+@import url('components/buttons.css');
+@import url('components/cards.css');
+@import url('components/forms.css');
+
+/* 4. Pages */
+@import url('pages/home.css');
+@import url('pages/athletes.css');
+@import url('pages/activities.css');
+@import url('pages/schedule.css');
+@import url('pages/about.css');
+@import url('pages/admin.css');

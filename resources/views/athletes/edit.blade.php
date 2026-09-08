@@ -1,0 +1,216 @@
+```blade
+@extends('layouts.app')
+
+@section('title', 'Edit Atlet')
+
+@section('content')
+
+    <section class="athlete-form-page">
+
+        <div class="athlete-form-header">
+
+            <p class="section-subtitle">
+                DATA ATLET
+            </p>
+
+            <h1>
+                Edit Data Atlet
+            </h1>
+
+            <p>
+                Perbarui informasi dan data atlet UKM Taekwondo ITPLN.
+            </p>
+
+        </div>
+
+
+        <div class="athlete-form-container">
+
+            @if ($errors->any())
+                <div class="form-error">
+
+                    <strong>
+                        Terdapat kesalahan pada data yang dimasukkan.
+                    </strong>
+
+                    <p>
+                        Silakan periksa kembali form di bawah.
+                    </p>
+
+                </div>
+            @endif
+
+
+            <form action="{{ route('atlet.update', $athlete->id) }}" method="POST" class="athlete-form">
+
+                @csrf
+                @method('PUT')
+
+
+                {{-- Nama --}}
+
+                <div class="form-group">
+
+                    <label for="name">
+                        Nama Lengkap
+                    </label>
+
+                    <input type="text" id="name" name="name" value="{{ old('name', $athlete->name) }}"
+                        placeholder="Masukkan nama lengkap atlet" required>
+
+                    @error('name')
+                        <small class="field-error">
+                            {{ $message }}
+                        </small>
+                    @enderror
+
+                </div>
+
+
+                {{-- NIM --}}
+
+                <div class="form-group">
+
+                    <label for="nim">
+                        NIM
+                    </label>
+
+                    <input type="text" id="nim" name="nim" value="{{ old('nim', $athlete->nim) }}"
+                        placeholder="Contoh: 202431146">
+
+                    @error('nim')
+                        <small class="field-error">
+                            {{ $message }}
+                        </small>
+                    @enderror
+
+                </div>
+
+
+                {{-- Jenis Kelamin --}}
+
+                <div class="form-group">
+
+                    <label for="gender">
+                        Jenis Kelamin
+                    </label>
+
+                    <select id="gender" name="gender">
+
+                        <option value="">
+                            Pilih jenis kelamin
+                        </option>
+
+                        <option value="Putra" {{ old('gender', $athlete->gender) == 'Putra' ? 'selected' : '' }}>
+                            Putra
+                        </option>
+
+                        <option value="Putri" {{ old('gender', $athlete->gender) == 'Putri' ? 'selected' : '' }}>
+                            Putri
+                        </option>
+
+                    </select>
+
+                    @error('gender')
+                        <small class="field-error">
+                            {{ $message }}
+                        </small>
+                    @enderror
+
+                </div>
+
+
+                {{-- Kategori --}}
+
+                <div class="form-group">
+
+                    <label for="category">
+                        Kategori
+                    </label>
+
+                    <select id="category" name="category">
+
+                        <option value="">
+                            Pilih kategori
+                        </option>
+
+                        <option value="Kyorugi" {{ old('category', $athlete->category) == 'Kyorugi' ? 'selected' : '' }}>
+                            Kyorugi
+                        </option>
+
+                        <option value="Poomsae" {{ old('category', $athlete->category) == 'Poomsae' ? 'selected' : '' }}>
+                            Poomsae
+                        </option>
+
+                    </select>
+
+                    @error('category')
+                        <small class="field-error">
+                            {{ $message }}
+                        </small>
+                    @enderror
+
+                </div>
+
+
+                {{-- Kelas Berat --}}
+
+                <div class="form-group">
+
+                    <label for="weight_class">
+                        Kelas Berat
+                    </label>
+
+                    <input type="text" id="weight_class" name="weight_class"
+                        value="{{ old('weight_class', $athlete->weight_class) }}" placeholder="Contoh: -68 Kg">
+
+                    @error('weight_class')
+                        <small class="field-error">
+                            {{ $message }}
+                        </small>
+                    @enderror
+
+                </div>
+
+
+                {{-- Prestasi --}}
+
+                <div class="form-group">
+
+                    <label for="achievement">
+                        Prestasi
+                    </label>
+
+                    <textarea id="achievement" name="achievement" rows="4" placeholder="Masukkan prestasi atlet">{{ old('achievement', $athlete->achievement) }}</textarea>
+
+                    @error('achievement')
+                        <small class="field-error">
+                            {{ $message }}
+                        </small>
+                    @enderror
+
+                </div>
+
+
+                {{-- Tombol --}}
+
+                <div class="form-actions">
+
+                    <a href="{{ route('atlet') }}" class="btn-secondary">
+                        Batal
+                    </a>
+
+                    <button type="submit" class="btn-primary">
+                        Update Atlet
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+@endsection
+```

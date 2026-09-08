@@ -1,0 +1,25 @@
+/* ========================================
+   ACTIVITIES PAGE
+======================================== */
+.activities-page { padding: 100px 20px; background: #fff; }
+.activity-list { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+
+.activity-detail-card {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.activity-detail-img { background: #f4f4f4; min-height: 200px; display: flex; align-items: center; justify-content: center; }
+.activity-detail-content { padding: 30px; }
+.activity-detail-meta { display: flex; gap: 30px; margin-top: 20px; padding-top: 20px; border-top: 1px solid #eee; }
+.meta-item span { display: block; font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
+.meta-item strong { font-size: 14px; }
+
+@media (max-width: 768px) {
+    .activity-detail-card { grid-template-columns: 1fr; }
+    .activity-detail-img { min-height: 160px; }
+}

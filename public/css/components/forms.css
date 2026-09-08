@@ -1,0 +1,34 @@
+/* ========================================
+   FORMS
+======================================== */
+.form-group { margin-bottom: 20px; }
+.form-label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 700; color: #333; }
+
+.form-control {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s;
+    background: #fafafa;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #d32f2f;
+    background: white;
+}
+
+textarea.form-control { resize: vertical; min-height: 120px; }
+
+.form-error {
+    background: #fff0f0;
+    border: 1px solid #ffcccc;
+    padding: 15px;
+    border-radius: 6px;
+    color: #8a0000;
+    font-size: 13px;
+    margin-bottom: 20px;
+}

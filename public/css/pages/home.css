@@ -1,0 +1,191 @@
+/* ========================================
+   HOME PAGE
+======================================== */
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    background: #111; /* Fallback */
+    color: white;
+    overflow: hidden;
+}
+
+.hero-bg {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0.4;
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 0 20px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.hero-subtitle {
+    color: #d32f2f;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1.1;
+    margin-bottom: 25px;
+    font-weight: 800;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #ccc;
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.features-section {
+    padding: 80px 20px;
+    background: #f9f9f9;
+}
+
+.features-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.feature-card {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #eee;
+}
+
+.feature-icon { font-size: 40px; margin-bottom: 20px; display: block; }
+.feature-card h3 { font-size: 20px; margin-bottom: 15px; }
+.feature-card p { color: #666; font-size: 14px; line-height: 1.6; }
+
+.programs-section { padding: 100px 20px; }
+.programs-header { text-align: center; max-width: 700px; margin: 0 auto 60px; }
+.programs-header h2 { font-size: 36px; margin-bottom: 15px; }
+
+.programs-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+@media (max-width: 900px) {
+    .features-grid, .programs-grid { grid-template-columns: 1fr; }
+    .hero { min-height: 70vh; }
+}
+
+/* ========================================
+   TAMBAHAN: JADWAL & CTA SECTION
+======================================== */
+
+.schedule-section {
+    padding: 100px 0;
+    background: #ffffff;
+}
+
+.schedule-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.schedule-list-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.schedule-card {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    background: #f9f9f9;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #eee;
+    transition: 0.3s;
+}
+
+.schedule-card:hover {
+    border-color: #d32f2f;
+    transform: translateX(5px);
+}
+
+.schedule-day-col {
+    background: #111;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.schedule-info-col {
+    padding: 20px 25px;
+}
+
+.schedule-title {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.schedule-time {
+    color: #d32f2f;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.cta-section {
+    padding: 100px 20px;
+    background: #111;
+    color: white;
+    text-align: center;
+}
+
+.cta-content h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.cta-content p {
+    color: #aaa;
+    margin-bottom: 30px;
+    font-size: 18px;
+}
+
+.btn-lg {
+    padding: 16px 40px;
+    font-size: 16px;
+}
+
+@media (max-width: 900px) {
+    .schedule-container { 
+        grid-template-columns: 1fr; 
+        gap: 40px;
+    }
+    
+    .schedule-card { 
+        grid-template-columns: 100px 1fr; 
+    }
+}
