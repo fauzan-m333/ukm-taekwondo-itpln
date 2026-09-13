@@ -8,16 +8,15 @@ use Symfony\Component\HttpFoundation\Response;
 
 class AdminMiddleware
 {
-    /**
-     * Handle an incoming request.
-     */
     public function handle(Request $request, Closure $next): Response
     {
-        if (!auth()->check()) {
+        $user = $request->user();
+
+        if (! $user) {
             return redirect()->route('login');
         }
 
-        if (auth()->user()->role !== 'admin') {
+        if (! $user->isAdmin()) {
             abort(403, 'Anda tidak memiliki akses ke halaman admin.');
         }
 

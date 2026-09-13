@@ -6,9 +6,7 @@
 
 <section class="admin-page">
 
-    {{-- HEADER --}}
     <div class="admin-header">
-
         <p class="section-subtitle">
             ADMIN AREA
         </p>
@@ -18,29 +16,20 @@
         </h1>
 
         <p>
-            Selamat datang di panel administrasi UKM Taekwondo ITPLN.
+            Panel administrasi UKM Taekwondo ITPLN.
         </p>
-
     </div>
-
 
     <div class="admin-container">
 
-        {{-- SUCCESS MESSAGE --}}
         @if (session('success'))
-
             <div class="success-message">
                 {{ session('success') }}
             </div>
-
         @endif
 
-
-        {{-- ADMIN WELCOME --}}
         <div class="admin-welcome">
-
             <div>
-
                 <span>
                     Administrator
                 </span>
@@ -52,15 +41,12 @@
                 <p>
                     {{ auth()->user()->email }}
                 </p>
-
             </div>
-
 
             <form
                 action="{{ route('logout') }}"
                 method="POST"
             >
-
                 @csrf
 
                 <button
@@ -69,252 +55,75 @@
                 >
                     Logout
                 </button>
-
             </form>
-
         </div>
 
-
-        {{-- STATISTICS --}}
         <div class="admin-stat-grid">
 
-            {{-- TOTAL ATLET --}}
             <div class="admin-stat-card">
-
-                <span>
-                    TOTAL ATLET
-                </span>
-
-                <strong>
-                    {{ $athleteCount }}
-                </strong>
-
-                <a href="{{ route('atlet') }}">
-                    Kelola Atlet →
-                </a>
-
+                <span>TOTAL ATLET</span>
+                <strong>{{ $athleteCount }}</strong>
             </div>
 
-
-            {{-- TOTAL KEGIATAN --}}
             <div class="admin-stat-card">
-
-                <span>
-                    KEGIATAN
-                </span>
-
-                <strong>
-                    {{ $activityCount }}
-                </strong>
-
-                <a href="{{ route('kegiatan') }}">
-                    Lihat Kegiatan →
-                </a>
-
+                <span>EVENT</span>
+                <strong>{{ $eventCount }}</strong>
             </div>
 
-
-            {{-- TOTAL JADWAL --}}
             <div class="admin-stat-card">
+                <span>JADWAL AKTIF</span>
+                <strong>{{ $activeScheduleCount }}</strong>
+            </div>
 
-                <span>
-                    JADWAL
-                </span>
+            <div class="admin-stat-card">
+                <span>BERITA TERBIT</span>
+                <strong>{{ $publishedAnnouncementCount }}</strong>
+            </div>
 
-                <strong>
-                    {{ $scheduleCount }}
-                </strong>
+            <div class="admin-stat-card">
+                <span>PENDAFTARAN MENUNGGU</span>
+                <strong>{{ $pendingRegistrationCount }}</strong>
+            </div>
 
-                <a href="{{ route('jadwal') }}">
-                    Lihat Jadwal →
-                </a>
-
+            <div class="admin-stat-card">
+                <span>PESAN BELUM DIBACA</span>
+                <strong>{{ $unreadMessageCount }}</strong>
             </div>
 
         </div>
 
-
-        {{-- MANAGEMENT MENU --}}
-        <div class="admin-menu">
-
-            <h2>
-                Pengelolaan Website
-            </h2>
-
-            <div class="admin-menu-grid">
-
-                {{-- ATLET --}}
-                <a
-                    href="{{ route('atlet') }}"
-                    class="admin-menu-item"
-                >
-
-                    <strong>
-                        Data Atlet
-                    </strong>
-
-                    <span>
-                        Tambah, edit, dan hapus data atlet
-                    </span>
-
-                </a>
-
-
-                {{-- KEGIATAN --}}
-                <a
-                    href="{{ route('kegiatan') }}"
-                    class="admin-menu-item"
-                >
-
-                    <strong>
-                        Kegiatan
-                    </strong>
-
-                    <span>
-                        Kelola kegiatan UKM Taekwondo
-                    </span>
-
-                </a>
-
-
-                {{-- JADWAL --}}
-                <a
-                    href="{{ route('jadwal') }}"
-                    class="admin-menu-item"
-                >
-
-                    <strong>
-                        Jadwal
-                    </strong>
-
-                    <span>
-                        Kelola jadwal latihan dan kegiatan
-                    </span>
-
-                </a>
-
-            </div>
-
-        </div>
-
-
-        {{-- LATEST CONTENT --}}
         <div class="admin-content-grid">
 
-
-            {{-- KEGIATAN TERBARU --}}
             <div class="admin-content-card">
 
                 <div class="admin-content-header">
-
                     <div>
-
-                        <span>
-                            KEGIATAN TERBARU
-                        </span>
+                        <span>EVENT TERBARU</span>
 
                         <h2>
-                            Kegiatan
+                            Event
                         </h2>
-
                     </div>
-
-                    <a href="{{ route('kegiatan') }}">
-                        Lihat Semua →
-                    </a>
-
                 </div>
 
-
-                @forelse ($latestActivities as $activity)
+                @forelse ($latestEvents as $event)
 
                     <div class="admin-list-item">
 
                         <div>
-
                             <strong>
-                                {{ $activity->title }}
+                                {{ $event->title }}
                             </strong>
 
                             <span>
-                                {{ $activity->category }}
-                            </span>
-
-                        </div>
-
-
-                        <div class="admin-list-date">
-
-                            {{ $activity->activity_date->format('d M Y') }}
-
-                        </div>
-
-                    </div>
-
-                @empty
-
-                    <div class="admin-empty">
-
-                        Belum ada kegiatan.
-
-                    </div>
-
-                @endforelse
-
-            </div>
-
-
-            {{-- JADWAL TERDEKAT --}}
-            <div class="admin-content-card">
-
-                <div class="admin-content-header">
-
-                    <div>
-
-                        <span>
-                            JADWAL
-                        </span>
-
-                        <h2>
-                            Jadwal Terdekat
-                        </h2>
-
-                    </div>
-
-                    <a href="{{ route('jadwal') }}">
-                        Lihat Semua →
-                    </a>
-
-                </div>
-
-
-                @forelse ($upcomingSchedules as $schedule)
-
-                    <div class="admin-list-item">
-
-                        <div>
-
-                            <strong>
-                                {{ $schedule->activity }}
-                            </strong>
-
-                            <span>
-                                {{ $schedule->day }}
+                                {{ ucfirst($event->status) }}
                                 ·
-                                {{ $schedule->location }}
+                                {{ $event->location ?? 'Lokasi belum ditentukan' }}
                             </span>
-
                         </div>
 
-
                         <div class="admin-list-date">
-
-                            {{ \Carbon\Carbon::parse($schedule->start_time)->format('H:i') }}
-
-                            -
-
-                            {{ \Carbon\Carbon::parse($schedule->end_time)->format('H:i') }}
-
+                            {{ $event->date_start->format('d M Y H:i') }}
                         </div>
 
                     </div>
@@ -322,9 +131,7 @@
                 @empty
 
                     <div class="admin-empty">
-
-                        Belum ada jadwal.
-
+                        Belum ada event.
                     </div>
 
                 @endforelse

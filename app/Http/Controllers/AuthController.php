@@ -2,55 +2,63 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\View\View;
 
 class AuthController extends Controller
 {
-    /**
-     * Menampilkan halaman login.
-     */
-    public function showLogin()
+    public function showLogin(): View
     {
         return view('auth.login');
     }
 
-    /**
-     * Memproses login admin.
-     */
-    public function login(Request $request)
+    public function login(Request $request): RedirectResponse
     {
         $credentials = $request->validate([
-            'email' => 'required|email',
-            'password' => 'required|string',
+            'email' => ['required', 'email'],
+            'password' => ['required', 'string'],
         ]);
 
-        if (Auth::attempt($credentials)) {
-            $request->session()->regenerate();
+        $credentials['is_active'] = true;
 
-            return redirect()
-                ->intended('/admin')
-                ->with('success', 'Login berhasil.');
+        if (! Auth::attempt($credentials)) {
+            return back()
+                ->withErrors([
+                    'email' => 'Email atau password salah, atau akun tidak aktif.',
+                ])
+                ->onlyInput('email');
         }
 
-        return back()
-            ->withErrors([
-                'email' => 'Email atau password salah.',
-            ])
-            ->onlyInput('email');
+        $request->session()->regenerate();
+
+        if (! $request->user()->isAdmin()) {
+            Auth::logout();
+
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return back()
+                ->withErrors([
+                    'email' => 'Akun tidak memiliki akses administrator.',
+                ])
+                ->onlyInput('email');
+        }
+
+        return redirect()
+            ->intended('/admin')
+            ->with('success', 'Login berhasil.');
     }
 
-    /**
-     * Logout admin.
-     */
-    public function logout(Request $request)
+    public function logout(Request $request): RedirectResponse
     {
         Auth::logout();
 
         $request->session()->invalidate();
-
         $request->session()->regenerateToken();
 
-        return redirect('/login');
+        return redirect()
+            ->route('login');
     }
 }
