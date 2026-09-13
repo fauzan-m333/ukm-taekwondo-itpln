@@ -4,6 +4,7 @@ use App\Http\Controllers\AthleteController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ScheduleController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\MembershipRegistrationController;
 
 // ========================================
 // PUBLIC
@@ -23,6 +24,13 @@ Route::get('/atlet', [AthleteController::class, 'index'])
 
 Route::get('/jadwal', [ScheduleController::class, 'index'])
     ->name('jadwal');
+
+Route::get('/pendaftaran', [MembershipRegistrationController::class, 'create'])
+    ->name('membership.create');
+
+Route::post('/pendaftaran', [MembershipRegistrationController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('membership.store');
 
 // ========================================
 // AUTHENTICATION
