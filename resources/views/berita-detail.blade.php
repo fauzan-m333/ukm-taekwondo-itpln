@@ -4,74 +4,89 @@
 
 @section('content')
 
-<section class="programs-section">
+<section class="news-detail-page">
 
-    <div class="container">
+    <div class="news-detail-hero">
 
-        <div class="programs-header">
+        <div class="container">
 
-            <span class="section-subtitle">
-                BERITA
-            </span>
+            <div class="news-detail-heading">
 
-            <h1>
-                {{ $announcement->title }}
-            </h1>
+                <a
+                    href="{{ route('berita') }}"
+                    class="news-back-link"
+                >
+                    ← Kembali ke Berita
+                </a>
 
-            @if ($announcement->published_at)
 
-                <p>
-                    Dipublikasikan
-                    {{ $announcement->published_at->format('d M Y H:i') }}
-                    WIB
-                </p>
+                <span class="section-subtitle">
+                    BERITA
+                </span>
 
-            @endif
+
+                <h1>
+                    {{ $announcement->title }}
+                </h1>
+
+
+                @if ($announcement->published_at)
+
+                    <p class="news-detail-date">
+                        Dipublikasikan pada
+                        {{ $announcement->published_at->format('d M Y') }}
+                    </p>
+
+                @endif
+
+            </div>
 
         </div>
 
-
-        @if ($announcement->cover_image)
-
-            <div style="margin: 30px 0;">
-
-                <img
-                    src="{{ asset('storage/' . $announcement->cover_image) }}"
-                    alt="{{ $announcement->title }}"
-                    style="
-                        width: 100%;
-                        max-height: 560px;
-                        object-fit: cover;
-                        border-radius: 12px;
-                    "
-                >
-
-            </div>
-
-        @endif
+    </div>
 
 
-        <article class="card">
+    <div class="news-detail-content">
 
-            <div class="card-body">
+        <div class="container">
 
-                <div style="white-space: pre-line;">
-                    {{ $announcement->content }}
+            <article class="news-article">
+
+                @if ($announcement->cover_image)
+
+                    <div class="news-detail-image">
+
+                        <img
+                            src="{{ asset('storage/' . $announcement->cover_image) }}"
+                            alt="{{ $announcement->title }}"
+                        >
+
+                    </div>
+
+                @endif
+
+
+                <div class="news-article-body">
+
+                    <div class="news-article-text">
+                        {!! nl2br(e($announcement->content)) !!}
+                    </div>
+
                 </div>
 
+            </article>
+
+
+            <div class="news-detail-footer">
+
+                <a
+                    href="{{ route('berita') }}"
+                    class="btn btn-dark"
+                >
+                    ← Lihat Berita Lainnya
+                </a>
+
             </div>
-
-        </article>
-
-
-        <div style="margin-top: 30px;">
-
-            <a
-                href="{{ route('berita') }}"
-                class="text-link"
-            >
-                ← Kembali ke Daftar Berita
-            </a>
 
         </div>
 

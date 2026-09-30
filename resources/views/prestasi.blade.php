@@ -4,150 +4,205 @@
 
 @section('content')
 
-<section class="programs-section">
+<section class="achievements-page">
 
-    <div class="container">
+    <div class="achievements-hero">
 
-        <div class="programs-header text-center">
+        <div class="container">
 
-            <span class="section-subtitle">
-                PRESTASI
-            </span>
+            <div class="achievements-hero-content">
 
-            <h1>
-                Prestasi UKM Taekwondo ITPLN
-            </h1>
+                <span class="section-subtitle">
+                    PRESTASI
+                </span>
 
-            <p>
-                Rekam jejak prestasi individu dan tim
-                UKM Taekwondo Institut Teknologi PLN.
-            </p>
+                <h1>
+                    Prestasi Taekwondo ITPLN
+                </h1>
+
+                <p>
+                    Rekam jejak pencapaian atlet dan tim
+                    UKM Taekwondo ITPLN dalam berbagai
+                    kompetisi dan kegiatan.
+                </p>
+
+            </div>
 
         </div>
 
+    </div>
 
-        <div class="programs-grid">
 
-            @forelse ($achievements as $achievement)
+    <div class="achievements-content">
 
-                <article class="card program-card">
+        <div class="container">
 
-                    @if ($achievement->image)
+            <div class="programs-header text-center">
 
-                        <div class="card-img">
+                <span class="section-subtitle">
+                    PENCAPAIAN
+                </span>
 
-                            <img
-                                src="{{ asset('storage/' . $achievement->image) }}"
-                                alt="{{ $achievement->title }}"
-                            >
+                <h2>
+                    Prestasi Atlet dan Tim
+                </h2>
+
+                <p>
+                    Semangat berlatih, disiplin,
+                    dan kerja keras diwujudkan
+                    melalui berbagai pencapaian.
+                </p>
+
+            </div>
+
+
+            <div class="achievement-grid">
+
+                @forelse ($achievements as $achievement)
+
+                    <article class="achievement-card">
+
+                        @if ($achievement->image)
+
+                            <div class="achievement-image">
+
+                                <img
+                                    src="{{ asset('storage/' . $achievement->image) }}"
+                                    alt="{{ $achievement->title }}"
+                                >
+
+                            </div>
+
+                        @else
+
+                            <div class="achievement-image achievement-placeholder">
+
+                                <span>
+                                    PRESTASI
+                                </span>
+
+                            </div>
+
+                        @endif
+
+
+                        <div class="achievement-body">
+
+                            <div class="achievement-meta">
+
+                                <span>
+                                    {{ $achievement->type === 'individual'
+                                        ? 'INDIVIDU'
+                                        : 'TIM' }}
+                                </span>
+
+                                <span>
+                                    {{ $achievement->year }}
+                                </span>
+
+                            </div>
+
+
+                            <h2>
+                                {{ $achievement->title }}
+                            </h2>
+
+
+                            @if (
+                                $achievement->type === 'individual' &&
+                                $achievement->athlete
+                            )
+
+                                <p class="achievement-athlete">
+
+                                    <strong>
+                                        Atlet:
+                                    </strong>
+
+                                    <a
+                                        href="{{ route(
+                                            'atlet.show',
+                                            $achievement->athlete->slug
+                                        ) }}"
+                                    >
+                                        {{ $achievement->athlete->name }}
+                                    </a>
+
+                                </p>
+
+                            @endif
+
+
+                            @if ($achievement->level)
+
+                                <p class="achievement-level">
+
+                                    <strong>
+                                        Tingkat:
+                                    </strong>
+
+                                    {{ ucfirst($achievement->level) }}
+
+                                </p>
+
+                            @endif
+
+
+                            @if ($achievement->category)
+
+                                <p class="achievement-category">
+                                    {{ $achievement->category }}
+                                </p>
+
+                            @endif
+
+
+                            @if ($achievement->description)
+
+                                <p class="achievement-description">
+
+                                    {{ \Illuminate\Support\Str::limit(
+                                        $achievement->description,
+                                        180
+                                    ) }}
+
+                                </p>
+
+                            @endif
 
                         </div>
 
-                    @endif
+                    </article>
 
+                @empty
 
-                    <div class="card-body">
+                    <div class="athletes-empty-state">
 
-                        <span class="card-category">
-
-                            @if ($achievement->type === 'individual')
-                                INDIVIDU
-                            @elseif ($achievement->type === 'team')
-                                TIM
-                            @else
-                                {{ strtoupper($achievement->type) }}
-                            @endif
-
-                        </span>
-
-
-                        <h2 class="card-title">
-                            {{ $achievement->title }}
-                        </h2>
-
-
-                        @if (
-                            $achievement->type === 'individual' &&
-                            $achievement->athlete
-                        )
-
-                            <p>
-                                <strong>Atlet:</strong>
-
-                                <a
-                                    href="{{ route(
-                                        'atlet.show',
-                                        $achievement->athlete->slug
-                                    ) }}"
-                                >
-                                    {{ $achievement->athlete->name }}
-                                </a>
-                            </p>
-
-                        @endif
-
-
-                        @if ($achievement->level)
-
-                            <p>
-                                <strong>Tingkat:</strong>
-                                {{ ucfirst($achievement->level) }}
-                            </p>
-
-                        @endif
-
-
-                        @if ($achievement->category)
-
-                            <p>
-                                <strong>Kategori:</strong>
-                                {{ $achievement->category }}
-                            </p>
-
-                        @endif
-
+                        <h3>
+                            Belum Ada Data Prestasi
+                        </h3>
 
                         <p>
-                            <strong>Tahun:</strong>
-                            {{ $achievement->year }}
+                            Prestasi akan tampil setelah
+                            ditambahkan oleh pengurus.
                         </p>
-
-
-                        @if ($achievement->description)
-
-                            <p class="card-desc">
-
-                                {{ \Illuminate\Support\Str::limit(
-                                    $achievement->description,
-                                    180
-                                ) }}
-
-                            </p>
-
-                        @endif
 
                     </div>
 
-                </article>
+                @endforelse
 
-            @empty
-
-                <p>
-                    Belum ada data prestasi yang tersedia.
-                </p>
-
-            @endforelse
-
-        </div>
-
-
-        @if ($achievements->hasPages())
-
-            <div style="margin-top: 40px;">
-                {{ $achievements->links() }}
             </div>
 
-        @endif
+
+            @if ($achievements->hasPages())
+
+                <div class="athletes-pagination">
+                    {{ $achievements->links() }}
+                </div>
+
+            @endif
+
+        </div>
 
     </div>
 

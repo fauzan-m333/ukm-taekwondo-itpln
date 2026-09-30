@@ -51,18 +51,14 @@
 
         @if ($event->banner_image)
 
-            <div style="margin: 30px 0;">
+            <div class="event-detail-banner-wrap">
 
                 <img
                     src="{{ asset(
                         'storage/' . $event->banner_image
                     ) }}"
                     alt="{{ $event->title }}"
-                    style="
-                        width: 100%;
-                        max-height: 560px;
-                        object-fit: cover;
-                    "
+                    class="event-detail-banner-image"
                 >
 
             </div>
@@ -116,13 +112,13 @@
 
                 @if ($event->description)
 
-                    <div style="margin-top: 30px;">
+                    <div class="event-detail-section-gap">
 
                         <h2>
                             Tentang Kegiatan
                         </h2>
 
-                        <p style="white-space: pre-line;">
+                        <p class="event-detail-copy-preserve">
                             {{ $event->description }}
                         </p>
 
@@ -135,7 +131,7 @@
         </div>
 
 
-        <div style="margin-top: 30px;">
+        <div class="event-detail-section-gap">
 
             <a
                 href="{{ route('kegiatan') }}"

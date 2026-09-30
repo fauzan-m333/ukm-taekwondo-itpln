@@ -4,123 +4,153 @@
 
 @section('content')
 
-<section class="programs-section">
-    <div class="container">
+<section class="athlete-detail-page">
 
-        <div class="programs-header">
-            <span class="section-subtitle">
-                PROFIL ATLET
-            </span>
+    <div class="athlete-detail-hero">
 
-            <h1>
-                {{ $athlete->name }}
-            </h1>
+        <div class="container">
 
-            <p>
-                Profil atlet UKM Taekwondo ITPLN.
-            </p>
-        </div>
+            <a
+                href="{{ route('atlet') }}"
+                class="athlete-back-link"
+            >
+                ← Kembali ke Daftar Atlet
+            </a>
 
-        <div class="card">
 
-            @if ($athlete->photo)
+            <div class="athlete-profile-grid">
 
-                <div
-                    class="card-img"
-                    style="
-                        max-width: 420px;
-                        margin: 0 auto;
-                    "
-                >
-                    <img
-                        src="{{ asset('storage/' . $athlete->photo) }}"
-                        alt="{{ $athlete->name }}"
-                        style="
-                            width: 100%;
-                            object-fit: cover;
-                        "
-                    >
+                <div class="athlete-profile-photo">
+
+                    @if ($athlete->photo)
+
+                        <img
+                            src="{{ asset('storage/' . $athlete->photo) }}"
+                            alt="{{ $athlete->name }}"
+                        >
+
+                    @else
+
+                        <div class="athlete-profile-placeholder">
+                            {{ strtoupper(mb_substr($athlete->name, 0, 1)) }}
+                        </div>
+
+                    @endif
+
                 </div>
 
-            @endif
 
-            <div class="card-body">
+                <div class="athlete-profile-info">
 
-                <h2>
-                    Informasi Atlet
-                </h2>
+                    <span class="section-subtitle">
+                        PROFIL ATLET
+                    </span>
 
-                <p>
-                    <strong>Nama:</strong>
-                    {{ $athlete->name }}
-                </p>
+                    <h1>
+                        {{ $athlete->name }}
+                    </h1>
 
-                @if ($athlete->belt_level)
 
-                    <p>
-                        <strong>Tingkat Sabuk:</strong>
-                        {{ $athlete->belt_level }}
-                    </p>
+                    <div class="athlete-meta">
 
-                @endif
+                        @if ($athlete->belt_level)
 
-                @if ($athlete->gender)
+                            <div class="athlete-meta-item">
 
-                    <p>
-                        <strong>Jenis Kelamin:</strong>
+                                <span>
+                                    Tingkat Sabuk
+                                </span>
 
-                        @if ($athlete->gender === 'L')
-                            Laki-laki
-                        @elseif ($athlete->gender === 'P')
-                            Perempuan
-                        @else
-                            {{ $athlete->gender }}
+                                <strong>
+                                    {{ $athlete->belt_level }}
+                                </strong>
+
+                            </div>
+
                         @endif
-                    </p>
 
-                @endif
 
-                @if ($athlete->join_date)
+                        @if ($athlete->gender)
 
-                    <p>
-                        <strong>Bergabung:</strong>
-                        {{ $athlete->join_date->format('d M Y') }}
-                    </p>
+                            <div class="athlete-meta-item">
 
-                @endif
+                                <span>
+                                    Jenis Kelamin
+                                </span>
 
-                <p>
-                    <strong>Status:</strong>
+                                <strong>
+                                    {{ $athlete->gender === 'L'
+                                        ? 'Laki-laki'
+                                        : 'Perempuan' }}
+                                </strong>
 
-                    @if ($athlete->status === 'active')
-                        Atlet Aktif
-                    @elseif ($athlete->status === 'alumni')
-                        Alumni
-                    @endif
-                </p>
+                            </div>
 
-                @if ($athlete->bio)
+                        @endif
 
-                    <div style="margin-top: 30px;">
 
-                        <h2>
-                            Tentang Atlet
-                        </h2>
+                        @if ($athlete->join_date)
 
-                        <p style="white-space: pre-line;">
-                            {{ $athlete->bio }}
-                        </p>
+                            <div class="athlete-meta-item">
+
+                                <span>
+                                    Bergabung
+                                </span>
+
+                                <strong>
+                                    {{ $athlete->join_date->format('d M Y') }}
+                                </strong>
+
+                            </div>
+
+                        @endif
+
+
+                        <div class="athlete-meta-item">
+
+                            <span>
+                                Status
+                            </span>
+
+                            <strong>
+                                {{ $athlete->status === 'active'
+                                    ? 'Atlet Aktif'
+                                    : 'Alumni' }}
+                            </strong>
+
+                        </div>
 
                     </div>
 
-                @endif
+
+                    @if ($athlete->bio)
+
+                        <div class="athlete-biography">
+
+                            <h2>
+                                Tentang Atlet
+                            </h2>
+
+                            <p>
+                                {{ $athlete->bio }}
+                            </p>
+
+                        </div>
+
+                    @endif
+
+                </div>
 
             </div>
 
         </div>
 
+    </div>
 
-        <div style="margin-top: 60px;">
+
+    <div class="athlete-achievements-section">
+
+        <div class="container">
 
             <div class="programs-header text-center">
 
@@ -132,18 +162,23 @@
                     Prestasi {{ $athlete->name }}
                 </h2>
 
+                <p>
+                    Rekam jejak pencapaian atlet
+                    dalam berbagai kegiatan dan kejuaraan.
+                </p>
+
             </div>
 
 
-            <div class="programs-grid">
+            <div class="achievement-grid">
 
                 @forelse ($athlete->achievements as $achievement)
 
-                    <article class="card program-card">
+                    <article class="achievement-card">
 
                         @if ($achievement->image)
 
-                            <div class="card-img">
+                            <div class="achievement-image">
 
                                 <img
                                     src="{{ asset('storage/' . $achievement->image) }}"
@@ -154,33 +189,39 @@
 
                         @endif
 
-                        <div class="card-body">
 
-                            <span class="card-category">
-                                {{ strtoupper($achievement->level) }}
-                            </span>
+                        <div class="achievement-body">
 
-                            <h3 class="card-title">
+                            <div class="achievement-meta">
+
+                                <span>
+                                    {{ strtoupper($achievement->level) }}
+                                </span>
+
+                                <span>
+                                    {{ $achievement->year }}
+                                </span>
+
+                            </div>
+
+
+                            <h3>
                                 {{ $achievement->title }}
                             </h3>
 
-                            <p>
-                                <strong>Tahun:</strong>
-                                {{ $achievement->year }}
-                            </p>
 
                             @if ($achievement->category)
 
-                                <p>
-                                    <strong>Kategori:</strong>
+                                <p class="achievement-category">
                                     {{ $achievement->category }}
                                 </p>
 
                             @endif
 
+
                             @if ($achievement->description)
 
-                                <p class="card-desc">
+                                <p class="achievement-description">
                                     {{ $achievement->description }}
                                 </p>
 
@@ -192,9 +233,18 @@
 
                 @empty
 
-                    <p>
-                        Belum ada data prestasi untuk atlet ini.
-                    </p>
+                    <div class="athletes-empty-state">
+
+                        <h3>
+                            Belum Ada Data Prestasi
+                        </h3>
+
+                        <p>
+                            Data prestasi atlet ini
+                            belum tersedia.
+                        </p>
+
+                    </div>
 
                 @endforelse
 
@@ -202,19 +252,8 @@
 
         </div>
 
-
-        <div style="margin-top: 40px;">
-
-            <a
-                href="{{ route('atlet') }}"
-                class="text-link"
-            >
-                ← Kembali ke Daftar Atlet
-            </a>
-
-        </div>
-
     </div>
+
 </section>
 
 @endsection

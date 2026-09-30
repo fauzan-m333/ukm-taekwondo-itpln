@@ -350,8 +350,7 @@
         </div>
 
         <div
-            class="text-center"
-            style="margin-top: 50px;"
+            class="text-center home-section-action home-section-action-lg"
         >
             <a
                 href="{{ route('kegiatan') }}"
@@ -509,8 +508,7 @@
 
 
         <div
-            class="text-center"
-            style="margin-top: 40px;"
+            class="text-center home-section-action"
         >
 
             <a
@@ -635,8 +633,7 @@
 
 
         <div
-            class="text-center"
-            style="margin-top: 40px;"
+            class="text-center home-section-action"
         >
 
             <a
@@ -735,8 +732,7 @@
         </div>
 
         <div
-            class="text-center"
-            style="margin-top: 40px;"
+            class="text-center home-section-action"
         >
             <a
                 href="{{ route('berita') }}"
@@ -860,8 +856,7 @@
 
 
         <div
-            class="text-center"
-            style="margin-top: 40px;"
+            class="text-center home-section-action"
         >
 
             <a

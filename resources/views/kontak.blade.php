@@ -27,26 +27,13 @@
         </div>
 
 
-        <div
-            class="card"
-            style="
-                max-width: 820px;
-                margin: 0 auto;
-            "
-        >
+        <div class="card form-card">
 
             <div class="card-body">
 
                 @if (session('success'))
 
-                    <div
-                        style="
-                            padding: 16px;
-                            margin-bottom: 24px;
-                            border: 1px solid #16a34a;
-                            border-radius: 8px;
-                        "
-                    >
+                    <div class="alert alert-success">
                         {{ session('success') }}
                     </div>
 
@@ -55,20 +42,13 @@
 
                 @if ($errors->any())
 
-                    <div
-                        style="
-                            padding: 16px;
-                            margin-bottom: 24px;
-                            border: 1px solid #dc2626;
-                            border-radius: 8px;
-                        "
-                    >
+                    <div class="alert alert-danger">
 
                         <strong>
                             Periksa kembali data berikut:
                         </strong>
 
-                        <ul style="margin-top: 10px;">
+                        <ul>
 
                             @foreach ($errors->all() as $error)
 
@@ -93,16 +73,9 @@
                     @csrf
 
 
-                    <div style="margin-bottom: 20px;">
+                    <div class="form-group">
 
-                        <label
-                            for="name"
-                            style="
-                                display: block;
-                                margin-bottom: 8px;
-                                font-weight: 600;
-                            "
-                        >
+                        <label for="name">
                             Nama
                         </label>
 
@@ -111,36 +84,24 @@
                             id="name"
                             name="name"
                             value="{{ old('name') }}"
+                            class="{{ $errors->has('name') ? 'input-error' : '' }}"
                             required
                             autocomplete="name"
                             placeholder="Masukkan nama Anda"
-                            style="
-                                width: 100%;
-                                padding: 12px 14px;
-                                border: 1px solid #d1d5db;
-                                border-radius: 8px;
-                            "
                         >
 
                         @error('name')
-                            <small style="color: #dc2626;">
+                            <span class="form-error">
                                 {{ $message }}
-                            </small>
+                            </span>
                         @enderror
 
                     </div>
 
 
-                    <div style="margin-bottom: 20px;">
+                    <div class="form-group">
 
-                        <label
-                            for="email"
-                            style="
-                                display: block;
-                                margin-bottom: 8px;
-                                font-weight: 600;
-                            "
-                        >
+                        <label for="email">
                             Email
                         </label>
 
@@ -149,36 +110,24 @@
                             id="email"
                             name="email"
                             value="{{ old('email') }}"
+                            class="{{ $errors->has('email') ? 'input-error' : '' }}"
                             required
                             autocomplete="email"
                             placeholder="nama@email.com"
-                            style="
-                                width: 100%;
-                                padding: 12px 14px;
-                                border: 1px solid #d1d5db;
-                                border-radius: 8px;
-                            "
                         >
 
                         @error('email')
-                            <small style="color: #dc2626;">
+                            <span class="form-error">
                                 {{ $message }}
-                            </small>
+                            </span>
                         @enderror
 
                     </div>
 
 
-                    <div style="margin-bottom: 20px;">
+                    <div class="form-group">
 
-                        <label
-                            for="subject"
-                            style="
-                                display: block;
-                                margin-bottom: 8px;
-                                font-weight: 600;
-                            "
-                        >
+                        <label for="subject">
                             Subjek
                         </label>
 
@@ -187,35 +136,23 @@
                             id="subject"
                             name="subject"
                             value="{{ old('subject') }}"
+                            class="{{ $errors->has('subject') ? 'input-error' : '' }}"
                             required
                             placeholder="Contoh: Informasi Pendaftaran Anggota"
-                            style="
-                                width: 100%;
-                                padding: 12px 14px;
-                                border: 1px solid #d1d5db;
-                                border-radius: 8px;
-                            "
                         >
 
                         @error('subject')
-                            <small style="color: #dc2626;">
+                            <span class="form-error">
                                 {{ $message }}
-                            </small>
+                            </span>
                         @enderror
 
                     </div>
 
 
-                    <div style="margin-bottom: 25px;">
+                    <div class="form-group">
 
-                        <label
-                            for="message"
-                            style="
-                                display: block;
-                                margin-bottom: 8px;
-                                font-weight: 600;
-                            "
-                        >
+                        <label for="message">
                             Pesan
                         </label>
 
@@ -223,33 +160,30 @@
                             id="message"
                             name="message"
                             rows="7"
+                            class="{{ $errors->has('message') ? 'input-error' : '' }}"
                             required
                             placeholder="Tuliskan pesan Anda"
-                            style="
-                                width: 100%;
-                                padding: 12px 14px;
-                                border: 1px solid #d1d5db;
-                                border-radius: 8px;
-                                resize: vertical;
-                            "
                         >{{ old('message') }}</textarea>
 
                         @error('message')
-                            <small style="color: #dc2626;">
+                            <span class="form-error">
                                 {{ $message }}
-                            </small>
+                            </span>
                         @enderror
 
                     </div>
 
 
-                    <button
-                        type="submit"
-                        class="btn btn-primary"
-                        style="width: 100%;"
-                    >
-                        Kirim Pesan
-                    </button>
+                    <div class="form-actions">
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary btn-block"
+                        >
+                            Kirim Pesan
+                        </button>
+
+                    </div>
 
                 </form>
 
@@ -258,64 +192,43 @@
         </div>
 
 
-        <div
-            style="
-                max-width: 820px;
-                margin: 40px auto 0;
-            "
-        >
+        <div class="contact-info-grid">
 
-            <div class="programs-grid">
+            <div class="contact-info-card">
 
-                <div class="card">
+                <h3>
+                    Lokasi Dojo
+                </h3>
 
-                    <div class="card-body">
+                <p>
+                    Gedung Olahraga ITPLN, Lt. 2
+                </p>
 
-                        <h3>
-                            Lokasi Dojo
-                        </h3>
-
-                        <p>
-                            Gedung Olahraga ITPLN, Lt. 2
-                        </p>
-
-                    </div>
-
-                </div>
+            </div>
 
 
-                <div class="card">
+            <div class="contact-info-card">
 
-                    <div class="card-body">
+                <h3>
+                    Email
+                </h3>
 
-                        <h3>
-                            Email
-                        </h3>
+                <p>
+                    taekwondo@itpln.ac.id
+                </p>
 
-                        <p>
-                            taekwondo@itpln.ac.id
-                        </p>
-
-                    </div>
-
-                </div>
+            </div>
 
 
-                <div class="card">
+            <div class="contact-info-card">
 
-                    <div class="card-body">
+                <h3>
+                    WhatsApp
+                </h3>
 
-                        <h3>
-                            WhatsApp
-                        </h3>
-
-                        <p>
-                            +62 812-3456-7890
-                        </p>
-
-                    </div>
-
-                </div>
+                <p>
+                    +62 812-3456-7890
+                </p>
 
             </div>
 

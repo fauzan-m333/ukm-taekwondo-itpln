@@ -1,0 +1,654 @@
+/* ========================================
+   GALLERY PAGE
+   UKM TAEKWONDO ITPLN
+======================================== */
+
+
+/* ========================================
+   HERO
+======================================== */
+
+.gallery-hero {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 400px;
+
+    padding: 80px 0;
+
+    overflow: hidden;
+
+    color: var(--color-white);
+
+    background:
+        radial-gradient(
+            circle at 80% 40%,
+            rgba(229, 43, 47, 0.17),
+            transparent 34%
+        ),
+        linear-gradient(
+            135deg,
+            #111111,
+            #1c1c1c
+        );
+}
+
+.gallery-hero::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 4px;
+
+    background: var(--color-primary);
+}
+
+.gallery-hero-content {
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 800px;
+}
+
+.gallery-hero h1 {
+    margin-bottom: 20px;
+
+    color: var(--color-white);
+
+    font-size: clamp(
+        2.8rem,
+        6vw,
+        4.8rem
+    );
+
+    line-height: 1.04;
+
+    text-transform: uppercase;
+}
+
+.gallery-hero p {
+    max-width: 720px;
+
+    margin: 0;
+
+    color: #d4d4d8;
+
+    font-size: 1.1rem;
+
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   CONTENT
+======================================== */
+
+.gallery-content {
+    padding: 96px 0;
+
+    background: var(--color-background);
+}
+
+
+/* ========================================
+   GRID
+======================================== */
+
+.gallery-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 28px;
+}
+
+
+/* ========================================
+   CARD
+======================================== */
+
+.gallery-card {
+    display: flex;
+
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background: var(--color-white);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        border-color var(--transition);
+}
+
+.gallery-card:hover {
+    transform: translateY(-6px);
+
+    border-color:
+        rgba(229, 43, 47, 0.22);
+
+    box-shadow: var(--shadow-md);
+}
+
+
+/* ========================================
+   COVER
+======================================== */
+
+.gallery-cover {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    height: 270px;
+
+    overflow: hidden;
+
+    background: #e5e5e7;
+}
+
+.gallery-cover img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition:
+        transform var(--transition-slow);
+}
+
+.gallery-card:hover
+.gallery-cover img {
+    transform: scale(1.055);
+}
+
+.gallery-cover-placeholder {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    color: rgba(255, 255, 255, 0.72);
+
+    background:
+        linear-gradient(
+            135deg,
+            #171717,
+            #2b2b2b
+        );
+}
+
+.gallery-cover-placeholder span {
+    font-size: 0.78rem;
+    font-weight: 800;
+
+    letter-spacing: 0.16em;
+}
+
+
+/* ========================================
+   OVERLAY
+======================================== */
+
+.gallery-cover-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    color: var(--color-white);
+
+    background:
+        rgba(0, 0, 0, 0.45);
+
+    opacity: 0;
+
+    transition:
+        opacity var(--transition);
+}
+
+.gallery-cover-overlay span {
+    padding: 9px 16px;
+
+    background:
+        rgba(0, 0, 0, 0.65);
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.22);
+
+    border-radius: var(--radius-round);
+
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.gallery-card:hover
+.gallery-cover-overlay {
+    opacity: 1;
+}
+
+
+/* ========================================
+   BODY
+======================================== */
+
+.gallery-body {
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1;
+
+    padding: 24px;
+}
+
+.gallery-label {
+    margin-bottom: 10px;
+
+    color: var(--color-primary);
+
+    font-size: 0.7rem;
+    font-weight: 800;
+
+    letter-spacing: 0.09em;
+}
+
+.gallery-title {
+    margin-bottom: 12px;
+
+    color: var(--color-dark);
+
+    font-size: 1.3rem;
+
+    line-height: 1.35;
+}
+
+.gallery-title a:hover {
+    color: var(--color-primary);
+}
+
+.gallery-description {
+    flex-grow: 1;
+
+    margin-bottom: 18px;
+
+    color: var(--color-text-soft);
+
+    line-height: 1.72;
+}
+
+.gallery-meta {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 14px;
+
+    margin-top: auto;
+
+    padding-top: 15px;
+
+    border-top: 1px solid var(--color-border);
+}
+
+.gallery-meta > span {
+    color: var(--color-muted);
+
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.gallery-meta .text-link {
+    margin: 0;
+}
+
+
+/* ========================================
+   EMPTY
+======================================== */
+
+.gallery-empty-state {
+    grid-column: 1 / -1;
+
+    padding: 48px 32px;
+
+    background: var(--color-white);
+
+    border:
+        1px dashed
+        var(--color-border-dark);
+
+    border-radius: var(--radius-lg);
+
+    text-align: center;
+}
+
+.gallery-empty-state h3 {
+    margin-bottom: 10px;
+
+    color: var(--color-dark);
+}
+
+.gallery-empty-state p {
+    max-width: 520px;
+
+    margin: 0 auto;
+
+    color: var(--color-text-soft);
+}
+
+
+/* ========================================
+   PAGINATION
+======================================== */
+
+.gallery-pagination {
+    margin-top: 46px;
+}
+
+
+/* ========================================
+   DETAIL HERO
+======================================== */
+
+.gallery-detail-hero {
+    position: relative;
+
+    padding: 84px 0 72px;
+
+    overflow: hidden;
+
+    color: var(--color-white);
+
+    background:
+        radial-gradient(
+            circle at 80% 35%,
+            rgba(229, 43, 47, 0.16),
+            transparent 34%
+        ),
+        linear-gradient(
+            135deg,
+            #111111,
+            #1c1c1c
+        );
+}
+
+.gallery-detail-heading {
+    max-width: 900px;
+}
+
+.gallery-back-link {
+    display: inline-flex;
+
+    margin-bottom: 30px;
+
+    color: #b5b5ba;
+
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.gallery-back-link:hover {
+    color: var(--color-white);
+
+    transform: translateX(-3px);
+}
+
+.gallery-detail-heading h1 {
+    margin-bottom: 18px;
+
+    color: var(--color-white);
+
+    font-size: clamp(
+        2.4rem,
+        5vw,
+        4.3rem
+    );
+
+    line-height: 1.08;
+}
+
+.gallery-detail-heading > p {
+    max-width: 760px;
+
+    color: #c7c7cc;
+
+    font-size: 1.02rem;
+
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   EVENT LINK
+======================================== */
+
+.gallery-event-link {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 6px;
+
+    margin-top: 20px;
+
+    font-size: 0.9rem;
+}
+
+.gallery-event-link span {
+    color: #a1a1aa;
+}
+
+.gallery-event-link a {
+    color: var(--color-primary);
+
+    font-weight: 700;
+}
+
+.gallery-event-link a:hover {
+    color: #ff565a;
+}
+
+
+/* ========================================
+   DETAIL CONTENT
+======================================== */
+
+.gallery-detail-content {
+    padding: 72px 0 90px;
+
+    background: var(--color-background);
+}
+
+.gallery-media-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 24px;
+}
+
+
+/* ========================================
+   MEDIA CARD
+======================================== */
+
+.gallery-media-card {
+    margin: 0;
+
+    overflow: hidden;
+
+    background: var(--color-white);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+.gallery-media-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow: var(--shadow-md);
+}
+
+.gallery-media-image {
+    width: 100%;
+    height: 270px;
+
+    overflow: hidden;
+
+    background: #e5e5e7;
+}
+
+.gallery-media-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition:
+        transform var(--transition-slow);
+}
+
+.gallery-media-card:hover
+.gallery-media-image img {
+    transform: scale(1.045);
+}
+
+.gallery-media-card figcaption {
+    padding: 16px 18px;
+
+    color: var(--color-text-soft);
+
+    font-size: 0.88rem;
+
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   DETAIL FOOTER
+======================================== */
+
+.gallery-detail-footer {
+    margin-top: 42px;
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 960px) {
+
+    .gallery-hero {
+        min-height: 360px;
+
+        padding: 70px 0;
+    }
+
+    .gallery-content {
+        padding: 74px 0;
+    }
+
+    .gallery-grid,
+    .gallery-media-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 640px) {
+
+    .gallery-hero {
+        min-height: auto;
+
+        padding: 64px 0;
+    }
+
+    .gallery-hero h1 {
+        font-size: clamp(
+            2.4rem,
+            13vw,
+            3.4rem
+        );
+    }
+
+    .gallery-hero p {
+        font-size: 1rem;
+    }
+
+    .gallery-content {
+        padding: 56px 0;
+    }
+
+    .gallery-grid,
+    .gallery-media-grid {
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+    }
+
+    .gallery-cover,
+    .gallery-media-image {
+        height: 240px;
+    }
+
+    .gallery-body {
+        padding: 21px;
+    }
+
+    .gallery-meta {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .gallery-detail-hero {
+        padding: 58px 0;
+    }
+
+    .gallery-detail-content {
+        padding: 48px 0 60px;
+    }
+
+    .gallery-detail-footer .btn {
+        width: 100%;
+    }
+
+}

@@ -4,76 +4,79 @@
 
 @section('content')
 
-{{-- =====================================================
-     HERO TENTANG
-===================================================== --}}
-<section class="hero">
+{{-- ========================================
+     ABOUT HERO
+======================================== --}}
+<section class="about-hero">
 
-    <div class="hero-content">
+    <div class="container">
 
-        <span class="hero-subtitle">
-            TENTANG KAMI
-        </span>
+        <div class="about-hero-content">
 
-        <h1>
-            UKM TAEKWONDO ITPLN
-        </h1>
+            <span class="section-subtitle">
+                TENTANG KAMI
+            </span>
 
-        <p>
-            Wadah pengembangan minat, kemampuan,
-            karakter, kebugaran, dan prestasi mahasiswa
-            Institut Teknologi PLN melalui Taekwondo.
-        </p>
+            <h1>
+                UKM Taekwondo ITPLN
+            </h1>
+
+            <p>
+                Wadah pengembangan minat, kemampuan, karakter,
+                kebugaran, dan prestasi mahasiswa Institut Teknologi PLN
+                melalui olahraga dan seni bela diri Taekwondo.
+            </p>
+
+        </div>
 
     </div>
 
 </section>
 
 
-{{-- =====================================================
+{{-- ========================================
      PROFIL
-===================================================== --}}
-<section class="programs-section">
+======================================== --}}
+<section class="about-section">
 
     <div class="container">
 
-        <div class="programs-header text-center">
+        <div class="about-intro-grid">
 
-            <span class="section-subtitle">
-                PROFIL ORGANISASI
-            </span>
+            <div class="about-intro-heading">
 
-            <h2>
-                Mengenal UKM Taekwondo ITPLN
-            </h2>
+                <span class="section-subtitle">
+                    PROFIL ORGANISASI
+                </span>
 
-        </div>
+                <h2>
+                    Lebih dari Sekadar Latihan Bela Diri
+                </h2>
+
+            </div>
 
 
-        <div class="card">
-
-            <div class="card-body">
+            <div class="about-intro-content">
 
                 <p>
-                    UKM Taekwondo ITPLN merupakan Unit Kegiatan
-                    Mahasiswa yang menjadi wadah bagi mahasiswa
-                    untuk belajar dan mengembangkan kemampuan
-                    Taekwondo dalam lingkungan kampus.
+                    UKM Taekwondo ITPLN merupakan Unit Kegiatan Mahasiswa
+                    yang menjadi wadah bagi mahasiswa untuk belajar,
+                    berlatih, dan mengembangkan kemampuan Taekwondo
+                    dalam lingkungan kampus.
                 </p>
 
                 <p>
-                    Kegiatan UKM diarahkan pada pengembangan
-                    disiplin, kesehatan fisik, keterampilan,
-                    sportivitas, kebersamaan, serta pembinaan
-                    prestasi mahasiswa.
+                    Kegiatan UKM diarahkan pada pembentukan disiplin,
+                    kesehatan fisik, keterampilan, sportivitas,
+                    kebersamaan, serta pengembangan prestasi mahasiswa.
                 </p>
 
                 <p>
                     Melalui latihan rutin, kegiatan organisasi,
                     dan keikutsertaan dalam berbagai kejuaraan,
                     anggota memperoleh ruang untuk berkembang
-                    baik sebagai praktisi Taekwondo maupun
-                    sebagai bagian dari organisasi mahasiswa.
+                    baik sebagai atlet maupun sebagai bagian
+                    dari organisasi mahasiswa.
                 </p>
 
             </div>
@@ -85,10 +88,10 @@
 </section>
 
 
-{{-- =====================================================
-     NILAI UTAMA
-===================================================== --}}
-<section class="features-section">
+{{-- ========================================
+     NILAI
+======================================== --}}
+<section class="about-values-section">
 
     <div class="container">
 
@@ -99,18 +102,23 @@
             </span>
 
             <h2>
-                Nilai yang Dikembangkan
+                Nilai yang Kami Kembangkan
             </h2>
+
+            <p>
+                Taekwondo menjadi sarana pembentukan karakter,
+                kebersamaan, dan semangat berprestasi.
+            </p>
 
         </div>
 
 
-        <div class="features-grid">
+        <div class="about-values-grid">
 
-            <div class="feature-card">
+            <article class="about-value-card">
 
-                <div class="feature-icon">
-                    🛡️
+                <div class="about-value-number">
+                    01
                 </div>
 
                 <h3>
@@ -118,18 +126,18 @@
                 </h3>
 
                 <p>
-                    Membentuk konsistensi,
-                    tanggung jawab, dan sikap
-                    menghargai aturan.
+                    Membentuk konsistensi, tanggung jawab,
+                    ketepatan waktu, serta sikap menghargai
+                    aturan dalam latihan maupun organisasi.
                 </p>
 
-            </div>
+            </article>
 
 
-            <div class="feature-card">
+            <article class="about-value-card">
 
-                <div class="feature-icon">
-                    🤝
+                <div class="about-value-number">
+                    02
                 </div>
 
                 <h3>
@@ -137,18 +145,18 @@
                 </h3>
 
                 <p>
-                    Menumbuhkan solidaritas,
-                    kerja sama, dan rasa
-                    kekeluargaan antaranggota.
+                    Menumbuhkan solidaritas, kerja sama,
+                    rasa kekeluargaan, dan kepedulian
+                    antarsesama anggota.
                 </p>
 
-            </div>
+            </article>
 
 
-            <div class="feature-card">
+            <article class="about-value-card">
 
-                <div class="feature-icon">
-                    🏆
+                <div class="about-value-number">
+                    03
                 </div>
 
                 <h3>
@@ -156,12 +164,12 @@
                 </h3>
 
                 <p>
-                    Mendorong anggota untuk terus
-                    berkembang dan mencapai hasil
-                    terbaik.
+                    Mendorong setiap anggota untuk terus
+                    meningkatkan kemampuan dan mencapai
+                    hasil terbaik.
                 </p>
 
-            </div>
+            </article>
 
         </div>
 
@@ -170,12 +178,12 @@
 </section>
 
 
-{{-- =====================================================
+{{-- ========================================
      STRUKTUR ORGANISASI
-===================================================== --}}
+======================================== --}}
 <section
     id="struktur"
-    class="programs-section"
+    class="organization-section"
 >
 
     <div class="container">
@@ -194,22 +202,16 @@
             @if ($activePeriod)
 
                 <p>
-                    Periode:
+                    Kepengurusan aktif periode
                     <strong>
                         {{ $activePeriod->period_name }}
                     </strong>
                 </p>
 
-                <p>
-                    {{ $activePeriod->start_date->format('d M Y') }}
-                    —
-                    {{ $activePeriod->end_date->format('d M Y') }}
-                </p>
-
             @else
 
                 <p>
-                    Periode kepengurusan aktif
+                    Informasi kepengurusan aktif
                     belum tersedia.
                 </p>
 
@@ -218,57 +220,141 @@
         </div>
 
 
-        @if (
-            $activePeriod &&
-            $activePeriod->members->isNotEmpty()
-        )
+        @if ($activePeriod)
 
-            <div class="programs-grid">
+            <div class="organization-period-card">
 
-                @foreach ($activePeriod->members as $member)
+                <div>
 
-                    <article class="card program-card">
+                    <span>
+                        PERIODE AKTIF
+                    </span>
 
-                        @if ($member->photo)
+                    <h3>
+                        {{ $activePeriod->period_name }}
+                    </h3>
 
-                            <div class="card-img">
-
-                                <img
-                                    src="{{ asset(
-                                        'storage/' . $member->photo
-                                    ) }}"
-                                    alt="{{ $member->name }}"
-                                >
-
-                            </div>
-
-                        @endif
+                </div>
 
 
-                        <div class="card-body text-center">
+                <div class="organization-period-date">
 
-                            <span class="card-category">
-                                {{ $member->position }}
-                            </span>
+                    @if ($activePeriod->start_date)
 
-                            <h3 class="card-title">
-                                {{ $member->name }}
-                            </h3>
+                        <span>
+                            {{ $activePeriod->start_date->format('d M Y') }}
+                        </span>
 
-                        </div>
+                    @endif
 
-                    </article>
+                    @if (
+                        $activePeriod->start_date &&
+                        $activePeriod->end_date
+                    )
 
-                @endforeach
+                        <span>
+                            —
+                        </span>
+
+                    @endif
+
+                    @if ($activePeriod->end_date)
+
+                        <span>
+                            {{ $activePeriod->end_date->format('d M Y') }}
+                        </span>
+
+                    @endif
+
+                </div>
 
             </div>
 
-        @elseif ($activePeriod)
 
-            <p class="text-center">
-                Data pengurus untuk periode ini
-                belum tersedia.
-            </p>
+            @if ($activePeriod->members->isNotEmpty())
+
+                <div class="organization-grid">
+
+                    @foreach ($activePeriod->members as $member)
+
+                        <article class="organization-card">
+
+                            <div class="organization-photo">
+
+                                @if ($member->photo)
+
+                                    <img
+                                        src="{{ asset('storage/' . $member->photo) }}"
+                                        alt="{{ $member->name }}"
+                                    >
+
+                                @else
+
+                                    <div class="organization-photo-placeholder">
+                                        {{ strtoupper(
+                                            mb_substr(
+                                                $member->name,
+                                                0,
+                                                1
+                                            )
+                                        ) }}
+                                    </div>
+
+                                @endif
+
+                            </div>
+
+
+                            <div class="organization-info">
+
+                                <span class="organization-position">
+                                    {{ $member->position }}
+                                </span>
+
+                                <h3>
+                                    {{ $member->name }}
+                                </h3>
+
+                            </div>
+
+                        </article>
+
+                    @endforeach
+
+                </div>
+
+            @else
+
+                <div class="about-empty-state">
+
+                    <h3>
+                        Data Pengurus Belum Tersedia
+                    </h3>
+
+                    <p>
+                        Periode kepengurusan sudah aktif,
+                        tetapi data anggota pengurus belum ditambahkan.
+                    </p>
+
+                </div>
+
+            @endif
+
+        @else
+
+            <div class="about-empty-state">
+
+                <h3>
+                    Periode Kepengurusan Belum Aktif
+                </h3>
+
+                <p>
+                    Informasi struktur organisasi akan tampil
+                    setelah periode kepengurusan diaktifkan
+                    melalui halaman admin.
+                </p>
+
+            </div>
 
         @endif
 
@@ -277,29 +363,38 @@
 </section>
 
 
-{{-- =====================================================
+{{-- ========================================
      CTA
-===================================================== --}}
-<section class="cta-section">
+======================================== --}}
+<section class="about-cta">
 
-    <div class="container cta-content">
+    <div class="container">
 
-        <h2>
-            Ingin Menjadi Bagian dari
-            UKM Taekwondo ITPLN?
-        </h2>
+        <div class="about-cta-content">
 
-        <p>
-            Bergabung dan kembangkan kemampuanmu
-            bersama keluarga besar Taekwondo ITPLN.
-        </p>
+            <span class="section-subtitle">
+                BERGABUNG BERSAMA KAMI
+            </span>
 
-        <a
-            href="{{ route('membership.create') }}"
-            class="btn btn-primary btn-lg"
-        >
-            Daftar Sekarang
-        </a>
+            <h2>
+                Siap Menjadi Bagian dari
+                UKM Taekwondo ITPLN?
+            </h2>
+
+            <p>
+                Kembangkan kemampuan, karakter,
+                kebugaran, dan pengalaman organisasi
+                bersama keluarga besar Taekwondo ITPLN.
+            </p>
+
+            <a
+                href="{{ route('membership.create') }}"
+                class="btn btn-primary btn-lg"
+            >
+                Daftar Menjadi Anggota
+            </a>
+
+        </div>
 
     </div>
 

@@ -1,0 +1,141 @@
+/* ========================================
+   DESIGN SYSTEM
+   UKM TAEKWONDO ITPLN
+======================================== */
+
+:root {
+
+    /* =========================
+       BRAND COLORS
+    ========================= */
+
+    --color-primary: #e52b2f;
+    --color-primary-dark: #bd1f23;
+    --color-primary-light: #f34b4f;
+    --color-primary-soft: #fff1f2;
+
+    --color-black: #111111;
+    --color-dark: #181818;
+    --color-dark-soft: #252525;
+
+    --color-white: #ffffff;
+
+    --color-background: #f7f7f8;
+    --color-surface: #ffffff;
+
+    --color-text: #252525;
+    --color-text-soft: #666666;
+    --color-muted: #8a8a8a;
+
+    --color-border: #e4e4e7;
+    --color-border-dark: #d4d4d8;
+
+
+    /* =========================
+       STATUS COLORS
+    ========================= */
+
+    --color-success: #16803c;
+    --color-warning: #b7791f;
+    --color-danger: #c62828;
+    --color-info: #2563eb;
+
+
+    /* =========================
+       TYPOGRAPHY
+    ========================= */
+
+    --font-family:
+        "Inter",
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 2rem;
+    --font-size-4xl: 2.75rem;
+
+
+    /* =========================
+       CONTAINER
+    ========================= */
+
+    --container-width: 1180px;
+
+
+    /* =========================
+       SPACING
+    ========================= */
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
+    --space-20: 80px;
+
+
+    /* =========================
+       BORDER RADIUS
+    ========================= */
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
+    --radius-round: 999px;
+
+
+    /* =========================
+       SHADOWS
+    ========================= */
+
+    --shadow-sm:
+        0 2px 8px rgba(0, 0, 0, 0.05);
+
+    --shadow-md:
+        0 10px 30px rgba(0, 0, 0, 0.08);
+
+    --shadow-lg:
+        0 24px 60px rgba(0, 0, 0, 0.12);
+
+
+    /* =========================
+       TRANSITIONS
+    ========================= */
+
+    --transition-fast:
+        0.15s ease;
+
+    --transition:
+        0.25s ease;
+
+    --transition-slow:
+        0.4s ease;
+
+
+    /* =========================
+       HEADER
+    ========================= */
+
+    --header-height: 82px;
+
+
+    /* =========================
+       Z-INDEX
+    ========================= */
+
+    --z-header: 1000;
+    --z-dropdown: 1100;
+    --z-modal: 2000;
+}

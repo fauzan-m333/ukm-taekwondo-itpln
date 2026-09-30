@@ -4,171 +4,202 @@
 
 @section('content')
 
-<section class="programs-section">
+<section class="activities-page">
 
-    <div class="container">
+    <div class="activities-hero">
 
-        <div class="programs-header text-center">
+        <div class="container">
 
-            <span class="section-subtitle">
-                KEGIATAN
-            </span>
+            <div class="activities-hero-content">
 
-            <h1>
-                Kegiatan UKM Taekwondo
-            </h1>
+                <span class="section-subtitle">
+                    KEGIATAN
+                </span>
 
-            <p>
-                Informasi latihan khusus, kejuaraan,
-                kegiatan organisasi, dan berbagai agenda
-                UKM Taekwondo ITPLN.
-            </p>
-
-        </div>
-
-
-        <div class="programs-grid">
-
-            @forelse ($events as $event)
-
-                <article class="card program-card">
-
-                    @if ($event->banner_image)
-
-                        <a
-                            href="{{ route(
-                                'kegiatan.show',
-                                $event->slug
-                            ) }}"
-                            class="card-img"
-                        >
-
-                            <img
-                                src="{{ asset(
-                                    'storage/' .
-                                    $event->banner_image
-                                ) }}"
-                                alt="{{ $event->title }}"
-                            >
-
-                        </a>
-
-                    @endif
-
-
-                    <div class="card-body">
-
-                        <span class="card-category">
-
-                            @switch($event->status)
-
-                                @case('upcoming')
-                                    AKAN DATANG
-                                    @break
-
-                                @case('ongoing')
-                                    SEDANG BERLANGSUNG
-                                    @break
-
-                                @case('completed')
-                                    SELESAI
-                                    @break
-
-                                @case('cancelled')
-                                    DIBATALKAN
-                                    @break
-
-                                @default
-                                    {{ strtoupper(
-                                        $event->status
-                                    ) }}
-
-                            @endswitch
-
-                        </span>
-
-
-                        <h2 class="card-title">
-
-                            <a
-                                href="{{ route(
-                                    'kegiatan.show',
-                                    $event->slug
-                                ) }}"
-                            >
-                                {{ $event->title }}
-                            </a>
-
-                        </h2>
-
-
-                        <p>
-                            <strong>Tanggal:</strong>
-
-                            {{ $event
-                                ->date_start
-                                ->format('d M Y') }}
-                        </p>
-
-
-                        @if ($event->location)
-
-                            <p>
-                                <strong>Lokasi:</strong>
-                                {{ $event->location }}
-                            </p>
-
-                        @endif
-
-
-                        @if ($event->description)
-
-                            <p class="card-desc">
-
-                                {{ \Illuminate\Support\Str::limit(
-                                    $event->description,
-                                    180
-                                ) }}
-
-                            </p>
-
-                        @endif
-
-
-                        <a
-                            href="{{ route(
-                                'kegiatan.show',
-                                $event->slug
-                            ) }}"
-                            class="text-link"
-                        >
-                            Lihat Detail →
-                        </a>
-
-                    </div>
-
-                </article>
-
-            @empty
+                <h1>
+                    Kegiatan UKM Taekwondo
+                </h1>
 
                 <p>
-                    Belum ada kegiatan yang tersedia.
+                    Temukan berbagai agenda, latihan khusus,
+                    kejuaraan, dan kegiatan organisasi
+                    UKM Taekwondo ITPLN.
                 </p>
-
-            @endforelse
-
-        </div>
-
-
-        @if ($events->hasPages())
-
-            <div style="margin-top: 40px;">
-
-                {{ $events->links() }}
 
             </div>
 
-        @endif
+        </div>
+
+    </div>
+
+
+    <div class="activities-content">
+
+        <div class="container">
+
+            <div class="programs-header text-center">
+
+                <span class="section-subtitle">
+                    AGENDA & AKTIVITAS
+                </span>
+
+                <h2>
+                    Kegiatan Terbaru
+                </h2>
+
+                <p>
+                    Ikuti perkembangan kegiatan
+                    UKM Taekwondo ITPLN.
+                </p>
+
+            </div>
+
+
+            <div class="activities-grid">
+
+                @forelse ($events as $event)
+
+                    <article class="activity-card">
+
+                        @if ($event->banner_image)
+
+                            <a
+                                href="{{ route('kegiatan.show', $event->slug) }}"
+                                class="activity-image"
+                            >
+
+                                <img
+                                    src="{{ asset('storage/' . $event->banner_image) }}"
+                                    alt="{{ $event->title }}"
+                                >
+
+                            </a>
+
+                        @else
+
+                            <a
+                                href="{{ route('kegiatan.show', $event->slug) }}"
+                                class="activity-image activity-image-placeholder"
+                            >
+                                <span>
+                                    TAEKWONDO ITPLN
+                                </span>
+                            </a>
+
+                        @endif
+
+
+                        <div class="activity-body">
+
+                            <div class="activity-top">
+
+                                <span class="activity-status">
+
+                                    @switch($event->status)
+
+                                        @case('upcoming')
+                                            AKAN DATANG
+                                            @break
+
+                                        @case('ongoing')
+                                            SEDANG BERLANGSUNG
+                                            @break
+
+                                        @case('completed')
+                                            SELESAI
+                                            @break
+
+                                        @case('cancelled')
+                                            DIBATALKAN
+                                            @break
+
+                                        @default
+                                            {{ strtoupper($event->status) }}
+
+                                    @endswitch
+
+                                </span>
+
+
+                                <span class="activity-date">
+                                    {{ $event->date_start->format('d M Y') }}
+                                </span>
+
+                            </div>
+
+
+                            <h2 class="activity-title">
+
+                                <a href="{{ route('kegiatan.show', $event->slug) }}">
+                                    {{ $event->title }}
+                                </a>
+
+                            </h2>
+
+
+                            @if ($event->description)
+
+                                <p class="activity-description">
+
+                                    {{ \Illuminate\Support\Str::limit(
+                                        $event->description,
+                                        170
+                                    ) }}
+
+                                </p>
+
+                            @endif
+
+
+                            @if ($event->location)
+
+                                <p class="activity-location">
+                                    {{ $event->location }}
+                                </p>
+
+                            @endif
+
+
+                            <a
+                                href="{{ route('kegiatan.show', $event->slug) }}"
+                                class="text-link"
+                            >
+                                Lihat Detail →
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                @empty
+
+                    <div class="activities-empty-state">
+
+                        <h3>
+                            Belum Ada Kegiatan
+                        </h3>
+
+                        <p>
+                            Informasi kegiatan akan tampil
+                            setelah ditambahkan oleh pengurus.
+                        </p>
+
+                    </div>
+
+                @endforelse
+
+            </div>
+
+
+            @if ($events->hasPages())
+
+                <div class="activities-pagination">
+                    {{ $events->links() }}
+                </div>
+
+            @endif
+
+        </div>
 
     </div>
 

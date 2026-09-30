@@ -26,26 +26,13 @@
         </div>
 
 
-        <div
-            class="card"
-            style="
-                max-width: 820px;
-                margin: 0 auto;
-            "
-        >
+        <div class="card form-card">
 
             <div class="card-body">
 
                 @if (session('success'))
 
-                    <div
-                        style="
-                            padding: 16px;
-                            margin-bottom: 24px;
-                            border: 1px solid #16a34a;
-                            border-radius: 8px;
-                        "
-                    >
+                    <div class="alert alert-success">
                         {{ session('success') }}
                     </div>
 
@@ -54,20 +41,13 @@
 
                 @if ($errors->any())
 
-                    <div
-                        style="
-                            padding: 16px;
-                            margin-bottom: 24px;
-                            border: 1px solid #dc2626;
-                            border-radius: 8px;
-                        "
-                    >
+                    <div class="alert alert-danger">
 
                         <strong>
                             Periksa kembali data berikut:
                         </strong>
 
-                        <ul style="margin-top: 10px;">
+                        <ul>
 
                             @foreach ($errors->all() as $error)
 
@@ -92,16 +72,9 @@
                     @csrf
 
 
-                    <div style="margin-bottom: 20px;">
+                    <div class="form-group">
 
-                        <label
-                            for="full_name"
-                            style="
-                                display: block;
-                                margin-bottom: 8px;
-                                font-weight: 600;
-                            "
-                        >
+                        <label for="full_name">
                             Nama Lengkap
                         </label>
 
@@ -110,36 +83,24 @@
                             id="full_name"
                             name="full_name"
                             value="{{ old('full_name') }}"
+                            class="{{ $errors->has('full_name') ? 'input-error' : '' }}"
                             required
                             autocomplete="name"
                             placeholder="Masukkan nama lengkap"
-                            style="
-                                width: 100%;
-                                padding: 12px 14px;
-                                border: 1px solid #d1d5db;
-                                border-radius: 8px;
-                            "
                         >
 
                         @error('full_name')
-                            <small style="color: #dc2626;">
+                            <span class="form-error">
                                 {{ $message }}
-                            </small>
+                            </span>
                         @enderror
 
                     </div>
 
 
-                    <div style="margin-bottom: 20px;">
+                    <div class="form-group">
 
-                        <label
-                            for="nim"
-                            style="
-                                display: block;
-                                margin-bottom: 8px;
-                                font-weight: 600;
-                            "
-                        >
+                        <label for="nim">
                             NIM
                         </label>
 
@@ -148,36 +109,24 @@
                             id="nim"
                             name="nim"
                             value="{{ old('nim') }}"
+                            class="{{ $errors->has('nim') ? 'input-error' : '' }}"
                             required
                             autocomplete="off"
                             placeholder="Masukkan NIM"
-                            style="
-                                width: 100%;
-                                padding: 12px 14px;
-                                border: 1px solid #d1d5db;
-                                border-radius: 8px;
-                            "
                         >
 
                         @error('nim')
-                            <small style="color: #dc2626;">
+                            <span class="form-error">
                                 {{ $message }}
-                            </small>
+                            </span>
                         @enderror
 
                     </div>
 
 
-                    <div style="margin-bottom: 20px;">
+                    <div class="form-group">
 
-                        <label
-                            for="email"
-                            style="
-                                display: block;
-                                margin-bottom: 8px;
-                                font-weight: 600;
-                            "
-                        >
+                        <label for="email">
                             Email
                         </label>
 
@@ -186,36 +135,24 @@
                             id="email"
                             name="email"
                             value="{{ old('email') }}"
+                            class="{{ $errors->has('email') ? 'input-error' : '' }}"
                             required
                             autocomplete="email"
                             placeholder="nama@email.com"
-                            style="
-                                width: 100%;
-                                padding: 12px 14px;
-                                border: 1px solid #d1d5db;
-                                border-radius: 8px;
-                            "
                         >
 
                         @error('email')
-                            <small style="color: #dc2626;">
+                            <span class="form-error">
                                 {{ $message }}
-                            </small>
+                            </span>
                         @enderror
 
                     </div>
 
 
-                    <div style="margin-bottom: 20px;">
+                    <div class="form-group">
 
-                        <label
-                            for="phone"
-                            style="
-                                display: block;
-                                margin-bottom: 8px;
-                                font-weight: 600;
-                            "
-                        >
+                        <label for="phone">
                             Nomor WhatsApp
                         </label>
 
@@ -224,36 +161,24 @@
                             id="phone"
                             name="phone"
                             value="{{ old('phone') }}"
+                            class="{{ $errors->has('phone') ? 'input-error' : '' }}"
                             required
                             autocomplete="tel"
                             placeholder="Contoh: 081234567890"
-                            style="
-                                width: 100%;
-                                padding: 12px 14px;
-                                border: 1px solid #d1d5db;
-                                border-radius: 8px;
-                            "
                         >
 
                         @error('phone')
-                            <small style="color: #dc2626;">
+                            <span class="form-error">
                                 {{ $message }}
-                            </small>
+                            </span>
                         @enderror
 
                     </div>
 
 
-                    <div style="margin-bottom: 20px;">
+                    <div class="form-group">
 
-                        <label
-                            for="faculty_program"
-                            style="
-                                display: block;
-                                margin-bottom: 8px;
-                                font-weight: 600;
-                            "
-                        >
+                        <label for="faculty_program">
                             Fakultas / Program Studi
                         </label>
 
@@ -262,35 +187,23 @@
                             id="faculty_program"
                             name="faculty_program"
                             value="{{ old('faculty_program') }}"
+                            class="{{ $errors->has('faculty_program') ? 'input-error' : '' }}"
                             required
                             placeholder="Contoh: Fakultas Telematika Energi / Teknik Informatika"
-                            style="
-                                width: 100%;
-                                padding: 12px 14px;
-                                border: 1px solid #d1d5db;
-                                border-radius: 8px;
-                            "
                         >
 
                         @error('faculty_program')
-                            <small style="color: #dc2626;">
+                            <span class="form-error">
                                 {{ $message }}
-                            </small>
+                            </span>
                         @enderror
 
                     </div>
 
 
-                    <div style="margin-bottom: 25px;">
+                    <div class="form-group">
 
-                        <label
-                            for="message"
-                            style="
-                                display: block;
-                                margin-bottom: 8px;
-                                font-weight: 600;
-                            "
-                        >
+                        <label for="message">
                             Pesan atau Motivasi
                         </label>
 
@@ -298,39 +211,26 @@
                             id="message"
                             name="message"
                             rows="5"
+                            class="{{ $errors->has('message') ? 'input-error' : '' }}"
                             placeholder="Ceritakan secara singkat alasan Anda ingin bergabung"
-                            style="
-                                width: 100%;
-                                padding: 12px 14px;
-                                border: 1px solid #d1d5db;
-                                border-radius: 8px;
-                                resize: vertical;
-                            "
                         >{{ old('message') }}</textarea>
 
                         @error('message')
-                            <small style="color: #dc2626;">
+                            <span class="form-error">
                                 {{ $message }}
-                            </small>
+                            </span>
                         @enderror
 
                     </div>
 
 
-                    <div
-                        style="
-                            padding: 16px;
-                            margin-bottom: 25px;
-                            background: #f8fafc;
-                            border-radius: 8px;
-                        "
-                    >
+                    <div class="form-info">
 
                         <strong>
-                            Informasi:
+                            Informasi Pendaftaran
                         </strong>
 
-                        <p style="margin-top: 8px; margin-bottom: 0;">
+                        <p>
                             Setelah formulir dikirim, data pendaftaran
                             akan ditinjau oleh pengurus UKM Taekwondo ITPLN.
                         </p>
@@ -338,13 +238,16 @@
                     </div>
 
 
-                    <button
-                        type="submit"
-                        class="btn btn-primary"
-                        style="width: 100%;"
-                    >
-                        Kirim Pendaftaran
-                    </button>
+                    <div class="form-actions">
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary btn-block"
+                        >
+                            Kirim Pendaftaran
+                        </button>
+
+                    </div>
 
                 </form>
 

@@ -4,131 +4,211 @@
 
 @section('content')
 
-<section class="schedule-section">
+<section class="schedule-page">
 
-    <div class="container">
+    <div class="schedule-hero">
 
-        <div class="programs-header text-center">
+        <div class="container">
 
-            <span class="section-subtitle">
-                JADWAL
-            </span>
+            <div class="schedule-hero-content">
 
-            <h1>
-                Jadwal Latihan
-            </h1>
+                <span class="section-subtitle">
+                    PROGRAM LATIHAN
+                </span>
 
-            <p>
-                Jadwal latihan aktif
-                UKM Taekwondo Institut Teknologi PLN.
-            </p>
+                <h1>
+                    Jadwal Latihan
+                </h1>
+
+                <p>
+                    Ikuti latihan rutin UKM Taekwondo ITPLN
+                    untuk meningkatkan kemampuan teknik,
+                    kebugaran, disiplin, dan kesiapan berprestasi.
+                </p>
+
+            </div>
 
         </div>
 
-
-        <div class="schedule-list-wrapper">
-
-            @forelse ($schedules as $schedule)
-
-                <div class="schedule-card">
-
-                    <div class="schedule-day-col">
-
-                        <span>
-
-                            @switch($schedule->day_of_week)
-
-                                @case(1)
-                                    SENIN
-                                    @break
-
-                                @case(2)
-                                    SELASA
-                                    @break
-
-                                @case(3)
-                                    RABU
-                                    @break
-
-                                @case(4)
-                                    KAMIS
-                                    @break
-
-                                @case(5)
-                                    JUMAT
-                                    @break
-
-                                @case(6)
-                                    SABTU
-                                    @break
-
-                                @case(7)
-                                    MINGGU
-                                    @break
-
-                            @endswitch
-
-                        </span>
-
-                    </div>
+    </div>
 
 
-                    <div class="schedule-info-col">
+    <div class="schedule-content">
 
-                        <h2 class="schedule-title">
-                            Latihan Taekwondo
-                        </h2>
+        <div class="container">
 
-                        <p class="schedule-time">
+            <div class="programs-header text-center">
 
-                            {{ substr(
-                                $schedule->time_start,
-                                0,
-                                5
-                            ) }}
+                <span class="section-subtitle">
+                    JADWAL AKTIF
+                </span>
 
-                            —
+                <h2>
+                    Waktu dan Lokasi Latihan
+                </h2>
 
-                            {{ substr(
-                                $schedule->time_end,
-                                0,
-                                5
-                            ) }}
+                <p>
+                    Berikut jadwal latihan aktif
+                    UKM Taekwondo Institut Teknologi PLN.
+                </p>
 
-                            WIB
+            </div>
 
+
+            <div class="schedule-list-wrapper">
+
+                @forelse ($schedules as $schedule)
+
+                    <article class="schedule-card">
+
+                        <div class="schedule-day-col">
+
+                            <span class="schedule-day-label">
+
+                                @switch($schedule->day_of_week)
+
+                                    @case(1)
+                                        SENIN
+                                        @break
+
+                                    @case(2)
+                                        SELASA
+                                        @break
+
+                                    @case(3)
+                                        RABU
+                                        @break
+
+                                    @case(4)
+                                        KAMIS
+                                        @break
+
+                                    @case(5)
+                                        JUMAT
+                                        @break
+
+                                    @case(6)
+                                        SABTU
+                                        @break
+
+                                    @case(7)
+                                        MINGGU
+                                        @break
+
+                                @endswitch
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="schedule-info-col">
+
+                            <div class="schedule-main-info">
+
+                                <h3 class="schedule-title">
+                                    Latihan Taekwondo
+                                </h3>
+
+                                <p class="schedule-time">
+                                    {{ substr($schedule->time_start, 0, 5) }}
+                                    —
+                                    {{ substr($schedule->time_end, 0, 5) }}
+                                    WIB
+                                </p>
+
+                            </div>
+
+
+                            <div class="schedule-detail-grid">
+
+                                @if ($schedule->location)
+
+                                    <div class="schedule-detail">
+
+                                        <span class="schedule-detail-label">
+                                            Lokasi
+                                        </span>
+
+                                        <strong>
+                                            {{ $schedule->location }}
+                                        </strong>
+
+                                    </div>
+
+                                @endif
+
+
+                                @if ($schedule->notes)
+
+                                    <div class="schedule-detail">
+
+                                        <span class="schedule-detail-label">
+                                            Keterangan
+                                        </span>
+
+                                        <p>
+                                            {{ $schedule->notes }}
+                                        </p>
+
+                                    </div>
+
+                                @endif
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                @empty
+
+                    <div class="schedule-empty-state">
+
+                        <h3>
+                            Jadwal Belum Tersedia
+                        </h3>
+
+                        <p>
+                            Jadwal latihan aktif belum ditambahkan.
+                            Silakan kunjungi kembali halaman ini
+                            untuk informasi terbaru.
                         </p>
 
-
-                        @if ($schedule->location)
-
-                            <p>
-                                <strong>Lokasi:</strong>
-                                {{ $schedule->location }}
-                            </p>
-
-                        @endif
-
-
-                        @if ($schedule->notes)
-
-                            <p>
-                                {{ $schedule->notes }}
-                            </p>
-
-                        @endif
-
                     </div>
+
+                @endforelse
+
+            </div>
+
+
+            <div class="schedule-cta">
+
+                <div>
+
+                    <span class="section-subtitle">
+                        INGIN BERGABUNG?
+                    </span>
+
+                    <h2>
+                        Mulai Latihan Bersama Kami
+                    </h2>
+
+                    <p>
+                        Daftarkan diri dan jadilah bagian dari
+                        keluarga besar UKM Taekwondo ITPLN.
+                    </p>
 
                 </div>
 
-            @empty
+                <a
+                    href="{{ route('membership.create') }}"
+                    class="btn btn-primary btn-lg"
+                >
+                    Daftar Sekarang
+                </a>
 
-                <p>
-                    Jadwal latihan belum tersedia.
-                </p>
-
-            @endforelse
+            </div>
 
         </div>
 

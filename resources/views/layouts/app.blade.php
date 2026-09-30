@@ -55,7 +55,7 @@
             >
 
                 <img
-                    src="{{ asset('images/logo-taekwondo.png') }}"
+                    src="{{ asset('images/logo-taekwondo.jpeg') }}"
                     alt="Logo UKM Taekwondo ITPLN"
                     class="logo-img"
                 >

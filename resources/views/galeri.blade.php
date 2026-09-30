@@ -4,34 +4,60 @@
 
 @section('content')
 
-<section class="programs-section">
+<section class="gallery-page">
 
-    <div class="container">
+    <div class="gallery-hero">
 
-        <div class="programs-header text-center">
+        <div class="container">
 
-            <span class="section-subtitle">
-                GALERI
-            </span>
+            <div class="gallery-hero-content">
 
-            <h1>
-                Galeri UKM Taekwondo ITPLN
-            </h1>
+                <span class="section-subtitle">
+                    GALERI
+                </span>
 
-            <p>
-                Dokumentasi kegiatan, latihan,
-                kejuaraan, dan aktivitas
-                UKM Taekwondo ITPLN.
-            </p>
+                <h1>
+                    Galeri Taekwondo ITPLN
+                </h1>
+
+                <p>
+                    Dokumentasi latihan, kegiatan,
+                    kejuaraan, dan berbagai momen
+                    UKM Taekwondo ITPLN.
+                </p>
+
+            </div>
 
         </div>
 
+    </div>
 
-        <div class="programs-grid">
 
-            @forelse ($albums as $album)
+    <div class="gallery-content">
 
-                <article class="card program-card">
+        <div class="container">
+
+            <div class="programs-header text-center">
+
+                <span class="section-subtitle">
+                    DOKUMENTASI
+                </span>
+
+                <h2>
+                    Album Kegiatan
+                </h2>
+
+                <p>
+                    Jelajahi dokumentasi berbagai aktivitas
+                    dan perjalanan UKM Taekwondo ITPLN.
+                </p>
+
+            </div>
+
+
+            <div class="gallery-grid">
+
+                @forelse ($albums as $album)
 
                     @php
                         $thumbnail = $album->cover_image
@@ -39,86 +65,119 @@
                     @endphp
 
 
-                    @if ($thumbnail)
+                    <article class="gallery-card">
 
                         <a
                             href="{{ route('galeri.show', $album) }}"
-                            class="card-img"
+                            class="gallery-cover"
                         >
-                            <img
-                                src="{{ asset('storage/' . $thumbnail) }}"
-                                alt="{{ $album->title }}"
-                            >
+
+                            @if ($thumbnail)
+
+                                <img
+                                    src="{{ asset('storage/' . $thumbnail) }}"
+                                    alt="{{ $album->title }}"
+                                >
+
+                            @else
+
+                                <div class="gallery-cover-placeholder">
+                                    <span>
+                                        GALERI
+                                    </span>
+                                </div>
+
+                            @endif
+
+                            <div class="gallery-cover-overlay">
+
+                                <span>
+                                    Buka Album
+                                </span>
+
+                            </div>
+
                         </a>
 
-                    @endif
+
+                        <div class="gallery-body">
+
+                            <span class="gallery-label">
+                                ALBUM
+                            </span>
+
+                            <h2 class="gallery-title">
+
+                                <a href="{{ route('galeri.show', $album) }}">
+                                    {{ $album->title }}
+                                </a>
+
+                            </h2>
 
 
-                    <div class="card-body">
+                            @if ($album->description)
 
-                        <span class="card-category">
-                            GALERI
-                        </span>
+                                <p class="gallery-description">
 
+                                    {{ \Illuminate\Support\Str::limit(
+                                        $album->description,
+                                        150
+                                    ) }}
 
-                        <h2 class="card-title">
+                                </p>
 
-                            <a href="{{ route('galeri.show', $album) }}">
-                                {{ $album->title }}
-                            </a>
-
-                        </h2>
+                            @endif
 
 
-                        @if ($album->description)
+                            <div class="gallery-meta">
 
-                            <p class="card-desc">
+                                <span>
+                                    {{ $album->media->count() }}
+                                    Foto
+                                </span>
 
-                                {{ \Illuminate\Support\Str::limit(
-                                    $album->description,
-                                    160
-                                ) }}
+                                <a
+                                    href="{{ route('galeri.show', $album) }}"
+                                    class="text-link"
+                                >
+                                    Lihat Album →
+                                </a>
 
-                            </p>
+                            </div>
 
-                        @endif
+                        </div>
 
+                    </article>
+
+                @empty
+
+                    <div class="gallery-empty-state">
+
+                        <h3>
+                            Galeri Belum Tersedia
+                        </h3>
 
                         <p>
-                            <strong>Jumlah Foto:</strong>
-                            {{ $album->media->count() }}
+                            Album galeri akan tampil setelah
+                            dokumentasi ditambahkan oleh pengurus.
                         </p>
-
-
-                        <a
-                            href="{{ route('galeri.show', $album) }}"
-                            class="text-link"
-                        >
-                            Buka Album →
-                        </a>
 
                     </div>
 
-                </article>
+                @endforelse
 
-            @empty
-
-                <p>
-                    Belum ada album galeri yang tersedia.
-                </p>
-
-            @endforelse
-
-        </div>
-
-
-        @if ($albums->hasPages())
-
-            <div style="margin-top: 40px;">
-                {{ $albums->links() }}
             </div>
 
-        @endif
+
+            @if ($albums->hasPages())
+
+                <div class="gallery-pagination">
+                    {{ $albums->links() }}
+                </div>
+
+            @endif
+
+        </div>
 
     </div>
 

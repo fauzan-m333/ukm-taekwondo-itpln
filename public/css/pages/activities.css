@@ -1,25 +1,532 @@
 /* ========================================
    ACTIVITIES PAGE
+   UKM TAEKWONDO ITPLN
 ======================================== */
-.activities-page { padding: 100px 20px; background: #fff; }
-.activity-list { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
 
-.activity-detail-card {
-    display: grid;
-    grid-template-columns: 200px 1fr;
-    background: white;
-    border: 1px solid #eee;
-    border-radius: 8px;
+
+/* ========================================
+   HERO
+======================================== */
+
+.activities-hero {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 400px;
+
+    padding: 80px 0;
+
     overflow: hidden;
+
+    color: var(--color-white);
+
+    background:
+        radial-gradient(
+            circle at 78% 42%,
+            rgba(229, 43, 47, 0.16),
+            transparent 34%
+        ),
+        linear-gradient(
+            135deg,
+            #111111,
+            #1b1b1b
+        );
 }
 
-.activity-detail-img { background: #f4f4f4; min-height: 200px; display: flex; align-items: center; justify-content: center; }
-.activity-detail-content { padding: 30px; }
-.activity-detail-meta { display: flex; gap: 30px; margin-top: 20px; padding-top: 20px; border-top: 1px solid #eee; }
-.meta-item span { display: block; font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
-.meta-item strong { font-size: 14px; }
+.activities-hero::before {
+    content: "";
 
-@media (max-width: 768px) {
-    .activity-detail-card { grid-template-columns: 1fr; }
-    .activity-detail-img { min-height: 160px; }
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 4px;
+
+    background: var(--color-primary);
+}
+
+.activities-hero-content {
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 800px;
+}
+
+.activities-hero h1 {
+    margin-bottom: 20px;
+
+    color: var(--color-white);
+
+    font-size: clamp(
+        2.8rem,
+        6vw,
+        4.8rem
+    );
+
+    line-height: 1.04;
+
+    text-transform: uppercase;
+}
+
+.activities-hero p {
+    max-width: 720px;
+
+    margin: 0;
+
+    color: #d4d4d8;
+
+    font-size: 1.1rem;
+
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   CONTENT
+======================================== */
+
+.activities-content {
+    padding: 96px 0;
+
+    background: var(--color-background);
+}
+
+
+/* ========================================
+   GRID
+======================================== */
+
+.activities-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 28px;
+}
+
+
+/* ========================================
+   CARD
+======================================== */
+
+.activity-card {
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    background: var(--color-white);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        border-color var(--transition);
+}
+
+.activity-card:hover {
+    transform: translateY(-6px);
+
+    border-color:
+        rgba(229, 43, 47, 0.22);
+
+    box-shadow: var(--shadow-md);
+}
+
+
+/* ========================================
+   IMAGE
+======================================== */
+
+.activity-image {
+    display: block;
+
+    width: 100%;
+    height: 245px;
+
+    overflow: hidden;
+
+    background: #e7e7e9;
+}
+
+.activity-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition:
+        transform var(--transition-slow);
+}
+
+.activity-card:hover
+.activity-image img {
+    transform: scale(1.045);
+}
+
+.activity-image-placeholder {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    color: rgba(255, 255, 255, 0.75);
+
+    background:
+        linear-gradient(
+            135deg,
+            #171717,
+            #2a2a2a
+        );
+}
+
+.activity-image-placeholder span {
+    font-size: 0.75rem;
+    font-weight: 800;
+
+    letter-spacing: 0.16em;
+}
+
+
+/* ========================================
+   BODY
+======================================== */
+
+.activity-body {
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1;
+
+    padding: 24px;
+}
+
+.activity-top {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-bottom: 15px;
+}
+
+.activity-status {
+    display: inline-flex;
+
+    align-items: center;
+
+    padding: 5px 10px;
+
+    color: var(--color-primary);
+
+    background: var(--color-primary-soft);
+
+    border-radius: var(--radius-round);
+
+    font-size: 0.68rem;
+    font-weight: 800;
+
+    letter-spacing: 0.06em;
+}
+
+.activity-date {
+    color: var(--color-muted);
+
+    font-size: 0.78rem;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+.activity-title {
+    margin-bottom: 13px;
+
+    color: var(--color-dark);
+
+    font-size: 1.3rem;
+
+    line-height: 1.35;
+}
+
+.activity-title a:hover {
+    color: var(--color-primary);
+}
+
+.activity-description {
+    flex-grow: 1;
+
+    margin-bottom: 15px;
+
+    color: var(--color-text-soft);
+
+    line-height: 1.72;
+}
+
+.activity-location {
+    margin-bottom: 10px;
+
+    color: var(--color-dark);
+
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.activity-body .text-link {
+    margin-top: auto;
+
+    padding-top: 8px;
+}
+
+
+/* ========================================
+   EMPTY
+======================================== */
+
+.activities-empty-state {
+    grid-column: 1 / -1;
+
+    padding: 48px;
+
+    background: var(--color-white);
+
+    border:
+        1px dashed
+        var(--color-border-dark);
+
+    border-radius: var(--radius-lg);
+
+    text-align: center;
+}
+
+.activities-empty-state h3 {
+    margin-bottom: 10px;
+
+    color: var(--color-dark);
+}
+
+.activities-empty-state p {
+    margin: 0;
+
+    color: var(--color-text-soft);
+}
+
+
+/* ========================================
+   PAGINATION
+======================================== */
+
+.activities-pagination {
+    margin-top: 46px;
+}
+
+
+/* ========================================
+   DETAIL PAGE SUPPORT
+======================================== */
+
+.activity-detail {
+    padding: 88px 0;
+
+    background: var(--color-background);
+}
+
+.activity-detail-container {
+    max-width: 940px;
+
+    margin: 0 auto;
+}
+
+.activity-detail-header {
+    margin-bottom: 34px;
+}
+
+.activity-detail-header h1 {
+    max-width: 850px;
+
+    color: var(--color-dark);
+
+    font-size: clamp(
+        2.2rem,
+        5vw,
+        4rem
+    );
+}
+
+.activity-detail-image {
+    width: 100%;
+
+    max-height: 560px;
+
+    margin-bottom: 30px;
+
+    overflow: hidden;
+
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-md);
+}
+
+.activity-detail-image img {
+    width: 100%;
+    height: 100%;
+
+    max-height: 560px;
+
+    object-fit: cover;
+}
+
+.activity-detail-content {
+    padding: 34px;
+
+    background: var(--color-white);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 960px) {
+
+    .activities-hero {
+        min-height: 360px;
+
+        padding: 70px 0;
+    }
+
+    .activities-content {
+        padding: 74px 0;
+    }
+
+    .activities-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 640px) {
+
+    .activities-hero {
+        min-height: auto;
+
+        padding: 64px 0;
+    }
+
+    .activities-hero h1 {
+        font-size: clamp(
+            2.4rem,
+            13vw,
+            3.4rem
+        );
+    }
+
+    .activities-hero p {
+        font-size: 1rem;
+    }
+
+    .activities-content {
+        padding: 56px 0;
+    }
+
+    .activities-grid {
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+    }
+
+    .activity-image {
+        height: 220px;
+    }
+
+    .activity-body {
+        padding: 21px;
+    }
+
+    .activity-detail {
+        padding: 56px 0;
+    }
+
+    .activity-detail-content {
+        padding: 22px;
+    }
+
+    /* ========================================
+   EVENT DETAIL FINAL CLEANUP
+======================================== */
+
+.event-detail-banner-wrap {
+    margin: 30px 0;
+
+    overflow: hidden;
+
+    border-radius: var(--radius-lg);
+
+    background: #e5e5e7;
+
+    box-shadow: var(--shadow-sm);
+}
+
+.event-detail-banner-image {
+    display: block;
+
+    width: 100%;
+    max-height: 560px;
+
+    object-fit: cover;
+}
+
+.event-detail-section-gap {
+    margin-top: 30px;
+}
+
+.event-detail-copy-preserve {
+    white-space: pre-line;
+
+    color: var(--color-text-soft);
+
+    line-height: 1.8;
+}
+
+@media (max-width: 640px) {
+
+    .event-detail-banner-wrap {
+        margin: 24px 0;
+    }
+
+    .event-detail-section-gap {
+        margin-top: 24px;
+    }
+
+    .event-detail-banner-image {
+        max-height: 360px;
+    }
+
+}
 }

@@ -4,115 +4,165 @@
 
 @section('content')
 
-<section class="programs-section">
-    <div class="container">
+<section class="athletes-page">
 
-        <div class="programs-header text-center">
-            <span class="section-subtitle">
-                ATLET
-            </span>
+    <div class="athletes-hero">
 
-            <h1>
-                Atlet UKM Taekwondo ITPLN
-            </h1>
+        <div class="container">
 
-            <p>
-                Kenali atlet aktif UKM Taekwondo
-                Institut Teknologi PLN.
-            </p>
+            <div class="athletes-hero-content">
+
+                <span class="section-subtitle">
+                    ATLET
+                </span>
+
+                <h1>
+                    Atlet Taekwondo ITPLN
+                </h1>
+
+                <p>
+                    Kenali para atlet aktif yang berlatih,
+                    berkembang, dan membawa semangat
+                    UKM Taekwondo ITPLN.
+                </p>
+
+            </div>
+
         </div>
 
-        <div class="programs-grid">
+    </div>
 
-            @forelse ($athletes as $athlete)
 
-                <article class="card program-card">
+    <div class="athletes-content">
 
-                    @if ($athlete->photo)
+        <div class="container">
+
+            <div class="programs-header text-center">
+
+                <span class="section-subtitle">
+                    ATLET AKTIF
+                </span>
+
+                <h2>
+                    Keluarga Taekwondo ITPLN
+                </h2>
+
+                <p>
+                    Profil atlet aktif UKM Taekwondo
+                    Institut Teknologi PLN.
+                </p>
+
+            </div>
+
+
+            <div class="athletes-grid">
+
+                @forelse ($athletes as $athlete)
+
+                    <article class="athlete-card">
 
                         <a
                             href="{{ route('atlet.show', $athlete->slug) }}"
-                            class="card-img"
+                            class="athlete-photo"
                         >
-                            <img
-                                src="{{ asset('storage/' . $athlete->photo) }}"
-                                alt="{{ $athlete->name }}"
+
+                            @if ($athlete->photo)
+
+                                <img
+                                    src="{{ asset('storage/' . $athlete->photo) }}"
+                                    alt="{{ $athlete->name }}"
+                                >
+
+                            @else
+
+                                <div class="athlete-photo-placeholder">
+                                    {{ strtoupper(mb_substr($athlete->name, 0, 1)) }}
+                                </div>
+
+                            @endif
+
+                        </a>
+
+
+                        <div class="athlete-body">
+
+                            <span class="athlete-status">
+                                ATLET AKTIF
+                            </span>
+
+                            <h2 class="athlete-name">
+
+                                <a href="{{ route('atlet.show', $athlete->slug) }}">
+                                    {{ $athlete->name }}
+                                </a>
+
+                            </h2>
+
+
+                            @if ($athlete->belt_level)
+
+                                <p class="athlete-belt">
+                                    {{ $athlete->belt_level }}
+                                </p>
+
+                            @endif
+
+
+                            @if ($athlete->bio)
+
+                                <p class="athlete-summary">
+                                    {{ \Illuminate\Support\Str::limit(
+                                        $athlete->bio,
+                                        120
+                                    ) }}
+                                </p>
+
+                            @endif
+
+
+                            <a
+                                href="{{ route('atlet.show', $athlete->slug) }}"
+                                class="text-link"
                             >
-                        </a>
-
-                    @endif
-
-                    <div class="card-body">
-
-                        <span class="card-category">
-                            ATLET AKTIF
-                        </span>
-
-                        <h2 class="card-title">
-                            <a href="{{ route('atlet.show', $athlete->slug) }}">
-                                {{ $athlete->name }}
+                                Lihat Profil →
                             </a>
-                        </h2>
 
-                        @if ($athlete->belt_level)
+                        </div>
 
-                            <p>
-                                <strong>Sabuk:</strong>
-                                {{ $athlete->belt_level }}
-                            </p>
+                    </article>
 
-                        @endif
+                @empty
 
-                        @if ($athlete->join_date)
+                    <div class="athletes-empty-state">
 
-                            <p>
-                                <strong>Bergabung:</strong>
-                                {{ $athlete->join_date->format('d M Y') }}
-                            </p>
+                        <h3>
+                            Belum Ada Atlet Aktif
+                        </h3>
 
-                        @endif
-
-                        @if ($athlete->bio)
-
-                            <p class="card-desc">
-                                {{ \Illuminate\Support\Str::limit(
-                                    $athlete->bio,
-                                    140
-                                ) }}
-                            </p>
-
-                        @endif
-
-                        <a
-                            href="{{ route('atlet.show', $athlete->slug) }}"
-                            class="text-link"
-                        >
-                            Lihat Profil →
-                        </a>
+                        <p>
+                            Data atlet akan tampil setelah
+                            ditambahkan oleh pengurus.
+                        </p>
 
                     </div>
 
-                </article>
+                @endforelse
 
-            @empty
+            </div>
 
-                <p>
-                    Belum ada data atlet aktif.
-                </p>
 
-            @endforelse
+            @if ($athletes->hasPages())
+
+                <div class="athletes-pagination">
+                    {{ $athletes->links() }}
+                </div>
+
+            @endif
 
         </div>
 
-        @if ($athletes->hasPages())
-
-            <div style="margin-top: 40px;">
-                {{ $athletes->links() }}
-            </div>
-
-        @endif
-
     </div>
+
 </section>
 
 @endsection

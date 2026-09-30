@@ -4,105 +4,133 @@
 
 @section('content')
 
-<section class="programs-section">
+<section class="gallery-detail-page">
 
-    <div class="container">
+    <div class="gallery-detail-hero">
 
-        <div class="programs-header">
+        <div class="container">
 
-            <span class="section-subtitle">
-                GALERI
-            </span>
+            <div class="gallery-detail-heading">
 
-            <h1>
-                {{ $galleryAlbum->title }}
-            </h1>
-
-
-            @if ($galleryAlbum->description)
-
-                <p>
-                    {{ $galleryAlbum->description }}
-                </p>
-
-            @endif
+                <a
+                    href="{{ route('galeri') }}"
+                    class="gallery-back-link"
+                >
+                    ← Kembali ke Galeri
+                </a>
 
 
-            @if ($galleryAlbum->event)
-
-                <p>
-                    <strong>Kegiatan:</strong>
-
-                    <a
-                        href="{{ route(
-                            'kegiatan.show',
-                            $galleryAlbum->event->slug
-                        ) }}"
-                    >
-                        {{ $galleryAlbum->event->title }}
-                    </a>
-                </p>
-
-            @endif
-
-        </div>
+                <span class="section-subtitle">
+                    ALBUM GALERI
+                </span>
 
 
-        @if ($galleryAlbum->media->isNotEmpty())
-
-            <div class="programs-grid">
-
-                @foreach ($galleryAlbum->media as $media)
-
-                    <article class="card program-card">
-
-                        <div class="card-img">
-
-                            <img
-                                src="{{ asset(
-                                    'storage/' . $media->file_path
-                                ) }}"
-                                alt="{{ $media->caption ?: $galleryAlbum->title }}"
-                            >
-
-                        </div>
+                <h1>
+                    {{ $galleryAlbum->title }}
+                </h1>
 
 
-                        @if ($media->caption)
+                @if ($galleryAlbum->description)
 
-                            <div class="card-body">
+                    <p>
+                        {{ $galleryAlbum->description }}
+                    </p>
 
-                                <p class="card-desc">
-                                    {{ $media->caption }}
-                                </p>
+                @endif
 
-                            </div>
 
-                        @endif
+                @if ($galleryAlbum->event)
 
-                    </article>
+                    <div class="gallery-event-link">
 
-                @endforeach
+                        <span>
+                            Terkait Kegiatan:
+                        </span>
+
+                        <a
+                            href="{{ route(
+                                'kegiatan.show',
+                                $galleryAlbum->event->slug
+                            ) }}"
+                        >
+                            {{ $galleryAlbum->event->title }}
+                        </a>
+
+                    </div>
+
+                @endif
 
             </div>
 
-        @else
+        </div>
 
-            <p>
-                Belum ada foto pada album ini.
-            </p>
-
-        @endif
+    </div>
 
 
-        <div style="margin-top: 40px;">
+    <div class="gallery-detail-content">
 
-            <a
-                href="{{ route('galeri') }}"
-                class="text-link"
-            >
-                ← Kembali ke Galeri
-            </a>
+        <div class="container">
+
+            @if ($galleryAlbum->media->isNotEmpty())
+
+                <div class="gallery-media-grid">
+
+                    @foreach ($galleryAlbum->media as $media)
+
+                        <figure class="gallery-media-card">
+
+                            <div class="gallery-media-image">
+
+                                <img
+                                    src="{{ asset('storage/' . $media->file_path) }}"
+                                    alt="{{ $media->caption ?: $galleryAlbum->title }}"
+                                >
+
+                            </div>
+
+
+                            @if ($media->caption)
+
+                                <figcaption>
+                                    {{ $media->caption }}
+                                </figcaption>
+
+                            @endif
+
+                        </figure>
+
+                    @endforeach
+
+                </div>
+
+            @else
+
+                <div class="gallery-empty-state">
+
+                    <h3>
+                        Album Belum Memiliki Foto
+                    </h3>
+
+                    <p>
+                        Dokumentasi pada album ini
+                        belum ditambahkan.
+                    </p>
+
+                </div>
+
+            @endif
+
+
+            <div class="gallery-detail-footer">
+
+                <a
+                    href="{{ route('galeri') }}"
+                    class="btn btn-dark"
+                >
+                    ← Kembali ke Semua Album
+                </a>
+
+            </div>
 
         </div>
 
