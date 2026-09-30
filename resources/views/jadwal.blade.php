@@ -1,242 +1,139 @@
-```blade
 @extends('layouts.app')
 
-@section('title', 'Jadwal')
+@section('title', 'Jadwal Latihan - UKM Taekwondo ITPLN')
 
 @section('content')
 
-<section class="schedule-page">
+<section class="schedule-section">
 
-    <div class="schedule-page-header">
+    <div class="container">
 
-        <p class="section-subtitle">
-            JADWAL
-        </p>
+        <div class="programs-header text-center">
 
-        <h1>
-            Jadwal UKM Taekwondo ITPLN
-        </h1>
+            <span class="section-subtitle">
+                JADWAL
+            </span>
 
-        <p>
-            Jadwal latihan dan kegiatan rutin UKM Taekwondo ITPLN.
-        </p>
+            <h1>
+                Jadwal Latihan
+            </h1>
 
-    </div>
-
-
-    <div class="schedule-page-container">
-
-        @if (session('success'))
-
-            <div class="success-message">
-                {{ session('success') }}
-            </div>
-
-        @endif
-
-
-        <div class="schedule-page-toolbar">
-
-            <div>
-                <strong>
-                    {{ $schedules->count() }}
-                </strong>
-
-                Jadwal Terdaftar
-            </div>
-
-
-            {{-- Tombol tambah hanya untuk admin --}}
-
-            @auth
-
-                @if (auth()->user()->role === 'admin')
-
-                    <a
-                        href="{{ route('jadwal.create') }}"
-                        class="btn-primary"
-                    >
-                        + Tambah Jadwal
-                    </a>
-
-                @endif
-
-            @endauth
+            <p>
+                Jadwal latihan aktif
+                UKM Taekwondo Institut Teknologi PLN.
+            </p>
 
         </div>
 
 
-        @if ($schedules->count())
+        <div class="schedule-list-wrapper">
 
-            <div class="schedule-table-wrapper">
+            @forelse ($schedules as $schedule)
 
-                <table class="schedule-table">
+                <div class="schedule-card">
 
-                    <thead>
+                    <div class="schedule-day-col">
 
-                        <tr>
+                        <span>
 
-                            <th>#</th>
+                            @switch($schedule->day_of_week)
 
-                            <th>Hari</th>
+                                @case(1)
+                                    SENIN
+                                    @break
 
-                            <th>Waktu</th>
+                                @case(2)
+                                    SELASA
+                                    @break
 
-                            <th>Kegiatan</th>
+                                @case(3)
+                                    RABU
+                                    @break
 
-                            <th>Lokasi</th>
+                                @case(4)
+                                    KAMIS
+                                    @break
 
-                            <th>Deskripsi</th>
+                                @case(5)
+                                    JUMAT
+                                    @break
 
+                                @case(6)
+                                    SABTU
+                                    @break
 
-                            {{-- Kolom aksi hanya untuk admin --}}
+                                @case(7)
+                                    MINGGU
+                                    @break
 
-                            @auth
+                            @endswitch
 
-                                @if (auth()->user()->role === 'admin')
+                        </span>
 
-                                    <th>Aksi</th>
-
-                                @endif
-
-                            @endauth
-
-                        </tr>
-
-                    </thead>
-
-
-                    <tbody>
-
-                        @foreach ($schedules as $schedule)
-
-                            <tr>
-
-                                <td>
-                                    {{ $loop->iteration }}
-                                </td>
-
-                                <td>
-                                    <strong>
-                                        {{ $schedule->day }}
-                                    </strong>
-                                </td>
-
-                                <td>
-                                    {{ \Carbon\Carbon::parse($schedule->start_time)->format('H:i') }}
-                                    -
-                                    {{ \Carbon\Carbon::parse($schedule->end_time)->format('H:i') }}
-                                </td>
-
-                                <td>
-                                    {{ $schedule->activity }}
-                                </td>
-
-                                <td>
-                                    {{ $schedule->location }}
-                                </td>
-
-                                <td>
-                                    {{ $schedule->description ?? '-' }}
-                                </td>
+                    </div>
 
 
-                                {{-- Aksi hanya untuk admin --}}
+                    <div class="schedule-info-col">
 
-                                @auth
+                        <h2 class="schedule-title">
+                            Latihan Taekwondo
+                        </h2>
 
-                                    @if (auth()->user()->role === 'admin')
+                        <p class="schedule-time">
 
-                                        <td>
+                            {{ substr(
+                                $schedule->time_start,
+                                0,
+                                5
+                            ) }}
 
-                                            <div class="schedule-actions">
+                            —
 
-                                                <a
-                                                    href="{{ route('jadwal.edit', $schedule) }}"
-                                                    class="btn-edit"
-                                                >
-                                                    Edit
-                                                </a>
+                            {{ substr(
+                                $schedule->time_end,
+                                0,
+                                5
+                            ) }}
+
+                            WIB
+
+                        </p>
 
 
-                                                <form
-                                                    action="{{ route('jadwal.destroy', $schedule) }}"
-                                                    method="POST"
-                                                    onsubmit="return confirm('Yakin ingin menghapus jadwal ini?')"
-                                                >
+                        @if ($schedule->location)
 
-                                                    @csrf
+                            <p>
+                                <strong>Lokasi:</strong>
+                                {{ $schedule->location }}
+                            </p>
 
-                                                    @method('DELETE')
+                        @endif
 
-                                                    <button
-                                                        type="submit"
-                                                        class="btn-delete"
-                                                    >
-                                                        Hapus
-                                                    </button>
 
-                                                </form>
+                        @if ($schedule->notes)
 
-                                            </div>
+                            <p>
+                                {{ $schedule->notes }}
+                            </p>
 
-                                        </td>
+                        @endif
 
-                                    @endif
+                    </div>
 
-                                @endauth
-
-                            </tr>
-
-                        @endforeach
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        @else
-
-            <div class="empty-schedules">
-
-                <div class="empty-icon">
-                    🥋
                 </div>
 
-                <h2>
-                    Belum ada jadwal
-                </h2>
+            @empty
 
                 <p>
-                    Belum ada data jadwal yang terdaftar.
+                    Jadwal latihan belum tersedia.
                 </p>
 
+            @endforelse
 
-                {{-- Tombol tambah hanya untuk admin --}}
-
-                @auth
-
-                    @if (auth()->user()->role === 'admin')
-
-                        <a
-                            href="{{ route('jadwal.create') }}"
-                            class="btn-primary"
-                        >
-                            Tambah Jadwal
-                        </a>
-
-                    @endif
-
-                @endauth
-
-            </div>
-
-        @endif
+        </div>
 
     </div>
 
 </section>
 
 @endsection
-```

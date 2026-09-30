@@ -22,3 +22,8 @@
 @import url('pages/schedule.css');
 @import url('pages/about.css');
 @import url('pages/admin.css');
+
+#prestasi,
+#galeri {
+    scroll-margin-top: 120px;
+}
