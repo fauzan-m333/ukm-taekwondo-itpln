@@ -60,16 +60,13 @@ class AchievementController extends Controller
                 );
         }
 
-        $achievement = Achievement::create($data);
+        Achievement::create($data);
 
         return redirect()
-            ->route(
-                'admin.achievements.edit',
-                $achievement
-            )
+            ->route('admin.achievements.create')
             ->with(
                 'success',
-                'Prestasi berhasil ditambahkan.'
+                'Prestasi berhasil ditambahkan. Silakan tambahkan prestasi berikutnya.'
             );
     }
 
@@ -128,10 +125,7 @@ class AchievementController extends Controller
         $achievement->update($data);
 
         return redirect()
-            ->route(
-                'admin.achievements.edit',
-                $achievement
-            )
+            ->route('admin.achievements.index')
             ->with(
                 'success',
                 'Prestasi berhasil diperbarui.'

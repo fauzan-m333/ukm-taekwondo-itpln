@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\GalleryAlbumController;
 use App\Http\Controllers\Admin\GalleryMediaController;
 use App\Http\Controllers\Admin\ContactMessageController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\MemberController;
 
 Route::middleware([
     'auth',
@@ -54,6 +55,16 @@ Route::middleware([
             '/pendaftaran/{membershipRegistration}/review',
             [MembershipRegistrationController::class, 'review']
         )->name('membership-registrations.review');
+
+        Route::get(
+            '/pendaftaran/{membershipRegistration}/jadikan-anggota',
+            [MemberController::class, 'createFromRegistration']
+        )->name('members.create-from-registration');
+
+        Route::delete(
+            '/anggota/{member}',
+            [MemberController::class, 'destroy']
+        )->name('members.destroy');
 
         /*
         |--------------------------------------------------------------------------
@@ -403,4 +414,35 @@ Route::middleware([
             '/pesan/{contactMessage}',
             [ContactMessageController::class, 'destroy']
         )->name('contact-messages.destroy');
+
+        /*
+        |--------------------------------------------------------------------------
+        | Members
+        |--------------------------------------------------------------------------
+        */
+
+        Route::get(
+            '/anggota',
+            [MemberController::class, 'index']
+        )->name('members.index');
+
+        Route::get(
+            '/anggota/create',
+            [MemberController::class, 'create']
+        )->name('members.create');
+
+        Route::post(
+            '/anggota',
+            [MemberController::class, 'store']
+        )->name('members.store');
+
+        Route::get(
+            '/anggota/{member}/edit',
+            [MemberController::class, 'edit']
+        )->name('members.edit');
+
+        Route::put(
+            '/anggota/{member}',
+            [MemberController::class, 'update']
+        )->name('members.update');
     });

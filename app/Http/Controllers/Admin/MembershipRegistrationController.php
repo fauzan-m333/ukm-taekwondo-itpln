@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Actions\Membership\ReviewMembershipRegistration;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\ReviewMembershipRegistrationRequest;
+use App\Models\Member;
 use App\Models\MembershipRegistration;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
@@ -28,9 +29,19 @@ class MembershipRegistrationController extends Controller
     ): View {
         $membershipRegistration->load('reviewer');
 
+        $member = Member::query()
+            ->where(
+                'membership_registration_id',
+                $membershipRegistration->id
+            )
+            ->first();
+
         return view(
             'admin.membership-registrations.show',
-            compact('membershipRegistration')
+            compact(
+                'membershipRegistration',
+                'member'
+            )
         );
     }
 

@@ -120,10 +120,7 @@ class AdminAnnouncementHttpTest extends TestCase
             ->firstOrFail();
 
         $response->assertRedirect(
-            route(
-                'admin.announcements.edit',
-                $announcement
-            )
+            route('admin.announcements.create')
         );
 
         $response->assertSessionHas('success');

@@ -14,6 +14,11 @@
         <h1>
             Detail Pesan
         </h1>
+
+        <p>
+            Tinjau dan kelola pesan yang dikirim melalui website
+            UKM Taekwondo ITPLN.
+        </p>
     </div>
 
     <div class="admin-container">
@@ -24,106 +29,183 @@
             </div>
         @endif
 
-        <div class="admin-content-card">
+        @if ($errors->any())
+            <div class="error-message">
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>
+                            {{ $error }}
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
 
-            <p>
-                <strong>Nama:</strong>
-                {{ $contactMessage->name }}
-            </p>
 
-            <p>
-                <strong>Email:</strong>
-                {{ $contactMessage->email }}
-            </p>
+        <div class="contact-detail-card">
 
-            <p>
-                <strong>Subjek:</strong>
-                {{ $contactMessage->subject ?? '-' }}
-            </p>
+            <div class="contact-detail-row">
+                <span class="contact-detail-label">
+                    Nama
+                </span>
 
-            <p>
-                <strong>Dikirim:</strong>
-                {{ $contactMessage->created_at->format(
-                    'd M Y H:i'
-                ) }}
-            </p>
+                <span class="contact-detail-value">
+                    {{ $contactMessage->name }}
+                </span>
+            </div>
 
-            <p>
-                <strong>Status:</strong>
 
-                {{ $contactMessage->is_read
-                    ? 'Sudah Dibaca'
-                    : 'Belum Dibaca' }}
-            </p>
+            <div class="contact-detail-row">
+                <span class="contact-detail-label">
+                    Email
+                </span>
 
-            <div>
-                <strong>Pesan:</strong>
+                <span class="contact-detail-value">
+                    {{ $contactMessage->email }}
+                </span>
+            </div>
+
+
+            <div class="contact-detail-row">
+                <span class="contact-detail-label">
+                    Subjek
+                </span>
+
+                <span class="contact-detail-value">
+                    {{ $contactMessage->subject }}
+                </span>
+            </div>
+
+
+            <div class="contact-detail-row">
+                <span class="contact-detail-label">
+                    Dikirim
+                </span>
+
+                <span class="contact-detail-value">
+                    {{ $contactMessage->created_at->format('d M Y H:i') }}
+                </span>
+            </div>
+
+
+            <div class="contact-detail-row">
+                <span class="contact-detail-label">
+                    Status
+                </span>
+
+                <span
+                    class="contact-status-badge
+                    {{ $contactMessage->is_read
+                        ? 'is-read'
+                        : 'is-unread' }}"
+                >
+                    {{ $contactMessage->is_read
+                        ? 'Sudah Dibaca'
+                        : 'Belum Dibaca' }}
+                </span>
+            </div>
+
+
+            <div class="contact-message-box">
+
+                <span class="contact-detail-label">
+                    Pesan
+                </span>
 
                 <p>
                     {{ $contactMessage->message }}
                 </p>
+
             </div>
 
         </div>
 
-        @if (! $contactMessage->is_read)
 
-            <form
-                action="{{ route(
-                    'admin.contact-messages.read',
-                    $contactMessage
-                ) }}"
-                method="POST"
-            >
-                @csrf
-                @method('PATCH')
+        <div class="contact-action-panel">
 
-                <button type="submit">
-                    Tandai Sudah Dibaca
-                </button>
-            </form>
+            <div class="contact-action-main">
 
-        @else
+                @if ($contactMessage->is_read)
 
-            <form
-                action="{{ route(
-                    'admin.contact-messages.unread',
-                    $contactMessage
-                ) }}"
-                method="POST"
-            >
-                @csrf
-                @method('PATCH')
+                    <form
+                        action="{{ route(
+                            'admin.contact-messages.unread',
+                            $contactMessage
+                        ) }}"
+                        method="POST"
+                    >
+                        @csrf
+                        @method('PATCH')
 
-                <button type="submit">
-                    Tandai Belum Dibaca
-                </button>
-            </form>
+                        <button
+                            type="submit"
+                            class="contact-action-btn contact-action-secondary"
+                        >
+                            Tandai Belum Dibaca
+                        </button>
+                    </form>
 
-        @endif
+                @else
 
-        <form
-            action="{{ route(
-                'admin.contact-messages.destroy',
-                $contactMessage
-            ) }}"
-            method="POST"
-        >
-            @csrf
-            @method('DELETE')
+                    <form
+                        action="{{ route(
+                            'admin.contact-messages.read',
+                            $contactMessage
+                        ) }}"
+                        method="POST"
+                    >
+                        @csrf
+                        @method('PATCH')
 
-            <button type="submit">
-                Hapus Pesan
-            </button>
-        </form>
+                        <button
+                            type="submit"
+                            class="contact-action-btn contact-action-primary"
+                        >
+                            Tandai Sudah Dibaca
+                        </button>
+                    </form>
 
-        <p>
-            <a href="{{ route(
-                'admin.contact-messages.index'
-            ) }}">
-                Kembali ke Pesan Masuk
-            </a>
-        </p>
+                @endif
+
+
+                <form
+                    action="{{ route(
+                        'admin.contact-messages.destroy',
+                        $contactMessage
+                    ) }}"
+                    method="POST"
+                    onsubmit="return confirm(
+                        'Yakin ingin menghapus pesan ini secara permanen?'
+                    );"
+                >
+                    @csrf
+                    @method('DELETE')
+
+                    <button
+                        type="submit"
+                        class="contact-action-btn contact-action-danger"
+                    >
+                        Hapus Pesan
+                    </button>
+                </form>
+
+            </div>
+
+
+            <div class="contact-back-area">
+
+                <a
+                    href="{{ route(
+                        'admin.contact-messages.index'
+                    ) }}"
+                    class="contact-back-btn"
+                >
+                    ← Kembali ke Pesan Masuk
+                </a>
+
+            </div>
+
+        </div>
 
     </div>
 

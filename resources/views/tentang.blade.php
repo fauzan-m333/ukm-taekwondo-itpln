@@ -202,7 +202,7 @@
             @if ($activePeriod)
 
                 <p>
-                    Kepengurusan aktif periode
+                    Kepengurusan aktif
                     <strong>
                         {{ $activePeriod->period_name }}
                     </strong>

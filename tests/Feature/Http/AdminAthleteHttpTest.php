@@ -116,10 +116,7 @@ class AdminAthleteHttpTest extends TestCase
             ->firstOrFail();
 
         $response->assertRedirect(
-            route(
-                'admin.athletes.edit',
-                $athlete
-            )
+            route('admin.athletes.create')
         );
 
         $response->assertSessionHas('success');

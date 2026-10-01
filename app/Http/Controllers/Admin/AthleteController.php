@@ -52,16 +52,13 @@ class AthleteController extends Controller
                 );
         }
 
-        $athlete = Athlete::create($data);
+        Athlete::create($data);
 
         return redirect()
-            ->route(
-                'admin.athletes.edit',
-                $athlete
-            )
+            ->route('admin.athletes.create')
             ->with(
                 'success',
-                'Data atlet berhasil ditambahkan.'
+                'Data atlet berhasil ditambahkan. Silakan tambahkan atlet berikutnya.'
             );
     }
 

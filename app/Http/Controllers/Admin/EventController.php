@@ -54,16 +54,13 @@ class EventController extends Controller
                 );
         }
 
-        $event = Event::create($data);
+        Event::create($data);
 
         return redirect()
-            ->route(
-                'admin.events.edit',
-                $event
-            )
+            ->route('admin.events.create')
             ->with(
                 'success',
-                'Kegiatan berhasil dibuat.'
+                'Kegiatan berhasil ditambahkan. Silakan tambahkan kegiatan berikutnya.'
             );
     }
 

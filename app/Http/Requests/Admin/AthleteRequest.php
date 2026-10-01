@@ -79,6 +79,7 @@ class AthleteRequest extends FormRequest
             'status.required' => 'Status atlet wajib dipilih.',
             'status.in' => 'Status atlet tidak valid.',
 
+            'photo.uploaded' => 'Foto gagal diunggah oleh PHP.',
             'photo.image' => 'Foto harus berupa file gambar.',
             'photo.mimes' => 'Foto harus berformat JPG, JPEG, PNG, atau WEBP.',
             'photo.max' => 'Ukuran foto maksimal 4 MB.',

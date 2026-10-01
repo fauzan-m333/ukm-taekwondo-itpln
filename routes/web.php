@@ -91,6 +91,9 @@ Route::post(
     ->middleware('throttle:5,1')
     ->name('kontak.store');
 
+
+
+
 /*
 |--------------------------------------------------------------------------
 | Membership Registration

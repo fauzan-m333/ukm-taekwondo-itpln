@@ -137,10 +137,7 @@ class AdminAchievementHttpTest extends TestCase
             ->firstOrFail();
 
         $response->assertRedirect(
-            route(
-                'admin.achievements.edit',
-                $achievement
-            )
+            route('admin.achievements.create')
         );
 
         $response->assertSessionHas('success');
@@ -253,10 +250,7 @@ class AdminAchievementHttpTest extends TestCase
             ->firstOrFail();
 
         $response->assertRedirect(
-            route(
-                'admin.achievements.edit',
-                $achievement
-            )
+            route('admin.achievements.create')
         );
 
         $this->assertSame(
@@ -373,10 +367,7 @@ class AdminAchievementHttpTest extends TestCase
             );
 
         $response->assertRedirect(
-            route(
-                'admin.achievements.edit',
-                $achievement
-            )
+            route('admin.achievements.index')
         );
 
         $response->assertSessionHas('success');

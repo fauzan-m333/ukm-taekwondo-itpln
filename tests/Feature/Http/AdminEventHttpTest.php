@@ -124,7 +124,7 @@ class AdminEventHttpTest extends TestCase
             ->firstOrFail();
 
         $response->assertRedirect(
-            route('admin.events.edit', $event)
+            route('admin.events.create')
         );
 
         $response->assertSessionHas('success');

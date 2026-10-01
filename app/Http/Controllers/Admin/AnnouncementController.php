@@ -58,16 +58,13 @@ class AnnouncementController extends Controller
                 );
         }
 
-        $announcement = Announcement::create($data);
+        Announcement::create($data);
 
         return redirect()
-            ->route(
-                'admin.announcements.edit',
-                $announcement
-            )
+            ->route('admin.announcements.create')
             ->with(
                 'success',
-                'Berita berhasil dibuat.'
+                'Berita berhasil dibuat. Silakan tambahkan berita berikutnya.'
             );
     }
 

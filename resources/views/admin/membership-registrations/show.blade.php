@@ -25,16 +25,18 @@
         @endif
 
         @if ($errors->any())
-            <div>
+            <div class="error-message">
                 <ul>
                     @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
+                        <li>
+                            {{ $error }}
+                        </li>
                     @endforeach
                 </ul>
             </div>
         @endif
 
-        <div class="admin-content-card">
+        <div class="admin-content-card admin-detail-card">
 
             <p>
                 <strong>Nama:</strong>
@@ -68,10 +70,29 @@
 
             <p>
                 <strong>Status:</strong>
-                {{ ucfirst($membershipRegistration->status) }}
+
+                @switch($membershipRegistration->status)
+
+                    @case('pending')
+                        Menunggu
+                        @break
+
+                    @case('approved')
+                        Disetujui
+                        @break
+
+                    @case('rejected')
+                        Ditolak
+                        @break
+
+                    @default
+                        {{ $membershipRegistration->status }}
+
+                @endswitch
             </p>
 
             @if ($membershipRegistration->reviewer)
+
                 <p>
                     <strong>Diproses oleh:</strong>
                     {{ $membershipRegistration->reviewer->name }}
@@ -86,6 +107,7 @@
                     <strong>Catatan Admin:</strong>
                     {{ $membershipRegistration->admin_note ?? '-' }}
                 </p>
+
             @endif
 
         </div>
@@ -131,10 +153,73 @@
                 </button>
             </form>
 
+        @elseif (
+            $membershipRegistration->status === 'approved'
+        )
+
+            @if ($member)
+
+                <div class="success-message">
+                    Pendaftaran ini sudah tercatat sebagai
+                    anggota resmi UKM Taekwondo ITPLN.
+                </div>
+
+                <p>
+                    <a
+                        href="{{ route(
+                            'admin.members.edit',
+                            $member
+                        ) }}"
+                    >
+                        Lihat / Edit Data Anggota
+                    </a>
+                </p>
+
+            @else
+
+            <div class="admin-member-conversion">
+
+                <div class="admin-member-conversion-icon">
+                    ✓
+                </div>
+
+                <div class="admin-member-conversion-content">
+
+                    <span class="admin-member-conversion-label">
+                        PENDAFTARAN DISETUJUI
+                    </span>
+
+                    <h2>
+                        Siap Dijadikan Anggota
+                    </h2>
+
+                    <p>
+                        Pendaftar telah lolos proses verifikasi.
+                        Data identitas dapat diteruskan menjadi
+                        data anggota resmi UKM Taekwondo ITPLN.
+                    </p>
+
+                    <a
+                        href="{{ route(
+                            'admin.members.create-from-registration',
+                            $membershipRegistration
+                        ) }}"
+                        class="admin-primary-action"
+                    >
+                        Jadikan Anggota
+                    </a>
+
+                </div>
+
+            </div>
+
+            @endif
+
         @else
 
             <div>
-                Pendaftaran ini sudah diproses dan tidak dapat direview ulang.
+                Pendaftaran ini telah ditolak dan
+                tidak dapat dijadikan anggota.
             </div>
 
         @endif
