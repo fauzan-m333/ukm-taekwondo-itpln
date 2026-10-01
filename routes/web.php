@@ -2,16 +2,16 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\MembershipRegistrationController;
+use App\Http\Controllers\PublicSite\AchievementController;
+use App\Http\Controllers\PublicSite\AnnouncementController;
 use App\Http\Controllers\PublicSite\AthleteController;
+use App\Http\Controllers\PublicSite\ContactController;
 use App\Http\Controllers\PublicSite\EventController;
+use App\Http\Controllers\PublicSite\GalleryController;
 use App\Http\Controllers\PublicSite\HomeController;
+use App\Http\Controllers\PublicSite\OrganizationController;
 use App\Http\Controllers\PublicSite\ScheduleController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\PublicSite\OrganizationController;
-use App\Http\Controllers\PublicSite\AnnouncementController;
-use App\Http\Controllers\PublicSite\AchievementController;
-use App\Http\Controllers\PublicSite\GalleryController;
-use App\Http\Controllers\PublicSite\ContactController;
 
 /*
 |--------------------------------------------------------------------------
@@ -125,7 +125,9 @@ Route::middleware('guest')->group(function (): void {
     Route::post(
         '/login',
         [AuthController::class, 'login']
-    )->name('login.process');
+    )
+        ->middleware('throttle:5,1')
+        ->name('login.process');
 
 });
 
