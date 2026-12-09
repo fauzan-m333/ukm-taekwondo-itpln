@@ -325,18 +325,37 @@ php artisan optimize:clear
 
 ![Jadwal Latihan UKM Taekwondo ITPLN](docs/screenshots/04-schedule.png)
 
+### Struktur Kepengurusan Publik
+
+![Struktur Kepengurusan UKM Taekwondo ITPLN](docs/screenshots/05-organization.png)
+
+### Galeri
+
+![Galeri UKM Taekwondo ITPLN](docs/screenshots/06-gallery.png)
+
+### Login Admin
+
+![Login Admin UKM Taekwondo ITPLN](docs/screenshots/07-login.png)
+
+### Dashboard Admin
+
+![Dashboard Admin UKM Taekwondo ITPLN](docs/screenshots/08-admin-dashboard.png)
+
+### Manajemen Atlet
+
+![Manajemen Atlet Admin UKM Taekwondo ITPLN](docs/screenshots/09-admin-athletes.png)
+
+### Manajemen Pengurus Organisasi
+
+![Manajemen Pengurus Admin UKM Taekwondo ITPLN](docs/screenshots/10-admin-organization.png)
+
 Screenshot lainnya akan ditambahkan pada:
 
 ```text
 docs/screenshots/
 ```
 
-Rencana dokumentasi visual:
-- Organization page
-- Gallery
-- Login
-- Admin dashboard
-- Admin athlete management
+Dokumentasi visual yang masih direncanakan:
 - Admin member management
 - Test result
 - Linux staging experiment
