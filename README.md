@@ -349,16 +349,13 @@ php artisan optimize:clear
 
 ![Manajemen Pengurus Admin UKM Taekwondo ITPLN](docs/screenshots/10-admin-organization.png)
 
-Screenshot lainnya akan ditambahkan pada:
+### Manajemen Anggota
 
-```text
-docs/screenshots/
-```
+![Manajemen Anggota Admin UKM Taekwondo ITPLN](docs/screenshots/11-admin-members.png)
 
-Dokumentasi visual yang masih direncanakan:
-- Admin member management
-- Test result
-- Linux staging experiment
+### Automated Testing
+
+![Hasil Automated Testing Laravel](docs/screenshots/12-testing.png)
 
 ---
 
