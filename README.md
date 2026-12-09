@@ -416,6 +416,6 @@ Project ini menunjukkan pengalaman dalam:
 
 ## 👨‍💻 Developer
 
-**Fauzan Mubarak P.**
+**Fauzan Mubarak. P**
 
 Laravel · PHP · MySQL · Blade · CSS · Git · Linux
