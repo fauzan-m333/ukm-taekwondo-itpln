@@ -1,191 +1,799 @@
 /* ========================================
    HOME PAGE
+   UKM TAEKWONDO ITPLN
 ======================================== */
+
+
+/* ========================================
+   HERO
+======================================== */
+
 .hero {
-    min-height: 85vh;
+    position: relative;
+
     display: flex;
     align-items: center;
-    position: relative;
-    background: #111; /* Fallback */
-    color: white;
+    justify-content: center;
+
+    min-height: 700px;
+
+    padding: 100px 20px;
+
     overflow: hidden;
+
+    color: var(--color-white);
+
+    background:
+        radial-gradient(
+            circle at 50% 40%,
+            rgba(229, 43, 47, 0.09),
+            transparent 32%
+        ),
+        linear-gradient(
+            135deg,
+            #111111 0%,
+            #151515 50%,
+            #0d0d0d 100%
+        );
 }
 
-.hero-bg {
+
+/* Accent line */
+
+.hero::before {
+    content: "";
+
     position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
-    object-fit: cover;
-    opacity: 0.4;
-    z-index: 1;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 4px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--color-primary),
+            transparent
+        );
 }
+
+
+/* Decorative glow */
+
+.hero::after {
+    content: "";
+
+    position: absolute;
+
+    width: 500px;
+    height: 500px;
+
+    top: 50%;
+    left: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(229, 43, 47, 0.06),
+            transparent 68%
+        );
+
+    pointer-events: none;
+}
+
+
+/* ========================================
+   HERO CONTENT
+======================================== */
 
 .hero-content {
     position: relative;
+
     z-index: 2;
-    max-width: 800px;
-    padding: 0 20px;
+
+    width: min(100%, 1050px);
+
     margin: 0 auto;
+
     text-align: center;
 }
 
 .hero-subtitle {
-    color: #d32f2f;
-    letter-spacing: 4px;
-    margin-bottom: 20px;
-    display: block;
+    display: inline-block;
+
+    margin-bottom: 24px;
+
+    color: var(--color-primary);
+
+    font-size: 0.82rem;
+    font-weight: 700;
+
+    letter-spacing: 0.32em;
+
+    text-transform: uppercase;
 }
 
 .hero h1 {
-    font-size: clamp(40px, 6vw, 72px);
-    line-height: 1.1;
-    margin-bottom: 25px;
-    font-weight: 800;
+    max-width: 950px;
+
+    margin:
+        0 auto
+        28px;
+
+    color: var(--color-white);
+
+    font-size: clamp(
+        3rem,
+        5.6vw,
+        5.3rem
+    );
+
+    line-height: 1.04;
+
+    letter-spacing: -0.045em;
+
+    text-transform: uppercase;
 }
 
 .hero p {
-    font-size: 18px;
-    color: #ccc;
-    margin-bottom: 40px;
-    max-width: 600px;
-    margin-left: auto;
-    margin-right: auto;
+    max-width: 760px;
+
+    margin:
+        0 auto
+        36px;
+
+    color: #d4d4d8;
+
+    font-size: 1.15rem;
+
+    line-height: 1.75;
 }
 
+
+/* ========================================
+   HERO BUTTONS
+======================================== */
+
+.hero-actions {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+}
+
+.hero-actions .btn {
+    min-width: 190px;
+}
+
+.hero .btn-primary {
+    box-shadow:
+        0 10px 30px rgba(229, 43, 47, 0.18);
+}
+
+.hero .btn-primary:hover {
+    box-shadow:
+        0 14px 34px rgba(229, 43, 47, 0.28);
+}
+
+.hero .btn-outline,
+.hero .btn-secondary {
+    color: var(--color-white);
+
+    background: transparent;
+
+    border: 1px solid rgba(255, 255, 255, 0.75);
+}
+
+.hero .btn-outline:hover,
+.hero .btn-secondary:hover {
+    color: var(--color-dark);
+
+    background: var(--color-white);
+
+    border-color: var(--color-white);
+}
+
+
+/* ========================================
+   GENERAL HOME SECTIONS
+======================================== */
+
+.programs-section,
+.features-section,
+.schedule-section {
+    padding-top: 88px;
+    padding-bottom: 88px;
+}
+
+.programs-section {
+    background: var(--color-background);
+}
+
+.programs-section:nth-of-type(even) {
+    background: var(--color-white);
+}
+
+
+/* ========================================
+   SECTION HEADER
+======================================== */
+
+.programs-header {
+    position: relative;
+}
+
+.programs-header h2 {
+    color: var(--color-dark);
+}
+
+.programs-header p {
+    color: var(--color-text-soft);
+}
+
+
+/* ========================================
+   FEATURES
+======================================== */
+
 .features-section {
-    padding: 80px 20px;
-    background: #f9f9f9;
+    background: var(--color-white);
 }
 
 .features-grid {
-    max-width: 1200px;
-    margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 28px;
 }
 
 .feature-card {
-    background: white;
-    padding: 40px 30px;
-    border-radius: 12px;
-    text-align: center;
-    border: 1px solid #eee;
+    position: relative;
+
+    padding: 34px;
+
+    overflow: hidden;
+
+    background: var(--color-white);
+
+    border:
+        1px solid
+        var(--color-border);
+
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        border-color var(--transition);
 }
 
-.feature-icon { font-size: 40px; margin-bottom: 20px; display: block; }
-.feature-card h3 { font-size: 20px; margin-bottom: 15px; }
-.feature-card p { color: #666; font-size: 14px; line-height: 1.6; }
+.feature-card:hover {
+    transform: translateY(-6px);
 
-.programs-section { padding: 100px 20px; }
-.programs-header { text-align: center; max-width: 700px; margin: 0 auto 60px; }
-.programs-header h2 { font-size: 36px; margin-bottom: 15px; }
+    border-color:
+        rgba(229, 43, 47, 0.25);
 
-.programs-grid {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
+    box-shadow: var(--shadow-md);
 }
 
-@media (max-width: 900px) {
-    .features-grid, .programs-grid { grid-template-columns: 1fr; }
-    .hero { min-height: 70vh; }
+.feature-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background: var(--color-primary);
+
+    transform: scaleX(0);
+
+    transform-origin: left;
+
+    transition:
+        transform var(--transition);
 }
+
+.feature-card:hover::before {
+    transform: scaleX(1);
+}
+
+.feature-icon {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 56px;
+    height: 56px;
+
+    margin-bottom: 22px;
+
+    color: var(--color-primary);
+
+    background: var(--color-primary-soft);
+
+    border-radius: 50%;
+
+    font-size: 1.45rem;
+}
+
+.feature-card h3 {
+    margin-bottom: 10px;
+
+    color: var(--color-dark);
+}
+
+.feature-card p {
+    margin-bottom: 0;
+
+    color: var(--color-text-soft);
+}
+
 
 /* ========================================
-   TAMBAHAN: JADWAL & CTA SECTION
+   PROGRAM / CONTENT GRID
+======================================== */
+
+.programs-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 28px;
+}
+
+
+/* ========================================
+   HOME CARDS
+======================================== */
+
+.program-card {
+    height: 100%;
+}
+
+.program-card .card-body {
+    display: flex;
+
+    flex-direction: column;
+
+    min-height: 230px;
+}
+
+.program-card .card-title {
+    color: var(--color-dark);
+}
+
+.program-card .card-desc {
+    flex-grow: 1;
+
+    color: var(--color-text-soft);
+}
+
+
+/* ========================================
+   HOME SECTION BUTTON
+======================================== */
+
+.programs-section > .container > .text-center:last-child {
+    margin-top: 42px;
+}
+
+
+/* ========================================
+   SCHEDULE
 ======================================== */
 
 .schedule-section {
-    padding: 100px 0;
-    background: #ffffff;
-}
-
-.schedule-container {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 60px;
-    align-items: center;
+    background: var(--color-white);
 }
 
 .schedule-list-wrapper {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
+    display: grid;
+
+    gap: 18px;
+
+    max-width: 900px;
+
+    margin:
+        0 auto;
 }
 
 .schedule-card {
     display: grid;
-    grid-template-columns: 120px 1fr;
-    background: #f9f9f9;
-    border-radius: 8px;
+
+    grid-template-columns:
+        150px 1fr;
+
     overflow: hidden;
-    border: 1px solid #eee;
-    transition: 0.3s;
+
+    background: var(--color-white);
+
+    border:
+        1px solid
+        var(--color-border);
+
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
 }
 
 .schedule-card:hover {
-    border-color: #d32f2f;
-    transform: translateX(5px);
+    transform: translateY(-3px);
+
+    box-shadow: var(--shadow-md);
 }
 
 .schedule-day-col {
-    background: #111;
-    color: white;
     display: flex;
+
     align-items: center;
     justify-content: center;
-    font-weight: 700;
-    font-size: 14px;
-    letter-spacing: 1px;
+
+    padding: 28px 20px;
+
+    color: var(--color-white);
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--color-dark),
+            #292929
+        );
+
+    font-size: 0.9rem;
+    font-weight: 800;
+
+    letter-spacing: 0.06em;
 }
 
 .schedule-info-col {
-    padding: 20px 25px;
+    padding: 26px 30px;
 }
 
 .schedule-title {
-    font-size: 18px;
-    margin-bottom: 5px;
+    margin-bottom: 6px;
+
+    color: var(--color-dark);
+
+    font-size: 1.2rem;
 }
 
 .schedule-time {
-    color: #d32f2f;
-    font-weight: 600;
-    font-size: 14px;
+    margin-bottom: 8px;
+
+    color: var(--color-primary);
+
+    font-weight: 700;
 }
 
+
+/* ========================================
+   CTA
+======================================== */
+
 .cta-section {
-    padding: 100px 20px;
-    background: #111;
-    color: white;
+    position: relative;
+
+    padding:
+        90px 20px;
+
+    overflow: hidden;
+
+    color: var(--color-white);
+
+    background:
+        linear-gradient(
+            135deg,
+            #161616,
+            #0c0c0c
+        );
+}
+
+.cta-section::before {
+    content: "";
+
+    position: absolute;
+
+    width: 360px;
+    height: 360px;
+
+    top: -180px;
+    right: -100px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(229, 43, 47, 0.16),
+            transparent 70%
+        );
+}
+
+.cta-content {
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 800px;
+
+    margin: 0 auto;
+
     text-align: center;
 }
 
 .cta-content h2 {
-    font-size: 36px;
-    margin-bottom: 20px;
+    color: var(--color-white);
 }
 
 .cta-content p {
-    color: #aaa;
-    margin-bottom: 30px;
-    font-size: 18px;
+    max-width: 640px;
+
+    margin:
+        0 auto
+        30px;
+
+    color: #c7c7cc;
 }
 
-.btn-lg {
-    padding: 16px 40px;
-    font-size: 16px;
+
+/* ========================================
+   EMPTY STATE
+======================================== */
+
+.programs-grid > p:only-child,
+.schedule-list-wrapper > p:only-child {
+    grid-column: 1 / -1;
+
+    padding: 38px;
+
+    margin: 0;
+
+    color: var(--color-text-soft);
+
+    background: var(--color-white);
+
+    border:
+        1px dashed
+        var(--color-border-dark);
+
+    border-radius: var(--radius-md);
+
+    text-align: center;
 }
 
-@media (max-width: 900px) {
-    .schedule-container { 
-        grid-template-columns: 1fr; 
-        gap: 40px;
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 960px) {
+
+    .hero {
+        min-height: 620px;
+
+        padding:
+            90px 20px;
     }
-    
-    .schedule-card { 
-        grid-template-columns: 100px 1fr; 
+
+    .hero h1 {
+        font-size: clamp(
+            2.8rem,
+            8vw,
+            4.5rem
+        );
     }
+
+    .programs-grid,
+    .features-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .programs-section,
+    .features-section,
+    .schedule-section {
+        padding-top: 72px;
+        padding-bottom: 72px;
+    }
+
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 640px) {
+
+    .hero {
+        min-height: auto;
+
+        padding:
+            88px 18px
+            80px;
+    }
+
+    .hero-subtitle {
+        margin-bottom: 18px;
+
+        font-size: 0.7rem;
+
+        letter-spacing: 0.24em;
+    }
+
+    .hero h1 {
+        margin-bottom: 22px;
+
+        font-size: clamp(
+            2.3rem,
+            12vw,
+            3.25rem
+        );
+
+        line-height: 1.06;
+    }
+
+    .hero p {
+        margin-bottom: 30px;
+
+        font-size: 1rem;
+
+        line-height: 1.65;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+
+        width: 100%;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .programs-section,
+    .features-section,
+    .schedule-section {
+        padding-top: 58px;
+        padding-bottom: 58px;
+    }
+
+    .programs-grid,
+    .features-grid {
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+    }
+
+    .feature-card {
+        padding: 26px;
+    }
+
+    .schedule-card {
+        grid-template-columns: 1fr;
+    }
+
+    .schedule-day-col {
+        justify-content: flex-start;
+
+        padding:
+            14px 20px;
+    }
+
+    .schedule-info-col {
+        padding: 22px;
+    }
+
+    .cta-section {
+        padding:
+            68px 18px;
+    }
+    /* ========================================
+   FINAL MOBILE RESPONSIVE FIX
+======================================== */
+
+@media (max-width: 420px) {
+
+    .hero {
+        min-height: auto;
+
+        padding:
+            90px 0
+            76px;
+    }
+
+    .hero-content {
+        width: 100%;
+
+        max-width: none;
+    }
+
+    .hero h1 {
+        margin-top: 0;
+        margin-bottom: 22px;
+
+        font-size: clamp(
+            2.5rem,
+            12vw,
+            3rem
+        );
+
+        line-height: 1.05;
+
+        word-break: normal;
+        overflow-wrap: normal;
+    }
+
+    .hero p {
+        margin-bottom: 30px;
+
+        font-size: 1rem;
+
+        line-height: 1.65;
+    }
+
+    .hero-actions {
+        display: grid;
+
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+
+        width: 100%;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+
+        min-height: 52px;
+
+        margin: 0;
+
+        text-align: center;
+    }
+
+}
+/* ========================================
+   HOME FINAL UTILITIES
+======================================== */
+
+.home-section-action {
+    margin-top: 40px;
+}
+
+.home-section-action-lg {
+    margin-top: 50px;
+}
+
+@media (max-width: 640px) {
+
+    .home-section-action,
+    .home-section-action-lg {
+        margin-top: 30px;
+    }
+
+}
 }

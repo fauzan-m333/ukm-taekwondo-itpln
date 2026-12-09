@@ -1,179 +1,398 @@
 @extends('layouts.app')
 
-@section('title', 'Tentang UKM')
+@section('title', 'Tentang Kami - UKM Taekwondo ITPLN')
 
 @section('content')
 
-<section class="about-page">
+{{-- ========================================
+     ABOUT HERO
+======================================== --}}
+<section class="about-hero">
 
-    <div class="about-page-header">
+    <div class="container">
 
-        <p class="section-subtitle">
-            TENTANG KAMI
-        </p>
+        <div class="about-hero-content">
 
-        <h1>
-            UKM Taekwondo ITPLN
-        </h1>
+            <span class="section-subtitle">
+                TENTANG KAMI
+            </span>
 
-        <p>
-            Wadah pengembangan prestasi, karakter, disiplin,
-            dan kemampuan bela diri mahasiswa Institut Teknologi PLN.
-        </p>
+            <h1>
+                UKM Taekwondo ITPLN
+            </h1>
+
+            <p>
+                Wadah pengembangan minat, kemampuan, karakter,
+                kebugaran, dan prestasi mahasiswa Institut Teknologi PLN
+                melalui olahraga dan seni bela diri Taekwondo.
+            </p>
+
+        </div>
 
     </div>
 
+</section>
 
-    <div class="about-page-container">
 
-        <div class="about-page-section">
+{{-- ========================================
+     PROFIL
+======================================== --}}
+<section class="about-section">
 
-            <span class="about-number">
-                01
-            </span>
+    <div class="container">
 
-            <div>
+        <div class="about-intro-grid">
+
+            <div class="about-intro-heading">
+
+                <span class="section-subtitle">
+                    PROFIL ORGANISASI
+                </span>
+
                 <h2>
-                    Tentang UKM
+                    Lebih dari Sekadar Latihan Bela Diri
                 </h2>
 
+            </div>
+
+
+            <div class="about-intro-content">
+
                 <p>
-                    UKM Taekwondo Institut Teknologi PLN merupakan
-                    organisasi mahasiswa yang menjadi wadah bagi mahasiswa
-                    untuk mempelajari dan mengembangkan kemampuan Taekwondo.
+                    UKM Taekwondo ITPLN merupakan Unit Kegiatan Mahasiswa
+                    yang menjadi wadah bagi mahasiswa untuk belajar,
+                    berlatih, dan mengembangkan kemampuan Taekwondo
+                    dalam lingkungan kampus.
                 </p>
 
                 <p>
-                    Selain berfokus pada kemampuan bela diri dan olahraga
-                    prestasi, UKM juga menjadi tempat untuk membangun
-                    kedisiplinan, mental, solidaritas, kepemimpinan,
-                    dan rasa tanggung jawab.
+                    Kegiatan UKM diarahkan pada pembentukan disiplin,
+                    kesehatan fisik, keterampilan, sportivitas,
+                    kebersamaan, serta pengembangan prestasi mahasiswa.
                 </p>
+
+                <p>
+                    Melalui latihan rutin, kegiatan organisasi,
+                    dan keikutsertaan dalam berbagai kejuaraan,
+                    anggota memperoleh ruang untuk berkembang
+                    baik sebagai atlet maupun sebagai bagian
+                    dari organisasi mahasiswa.
+                </p>
+
             </div>
 
         </div>
 
+    </div>
 
-        <div class="about-page-section">
+</section>
 
-            <span class="about-number">
-                02
+
+{{-- ========================================
+     NILAI
+======================================== --}}
+<section class="about-values-section">
+
+    <div class="container">
+
+        <div class="programs-header text-center">
+
+            <span class="section-subtitle">
+                NILAI KAMI
             </span>
 
-            <div>
-                <h2>
-                    Visi
-                </h2>
+            <h2>
+                Nilai yang Kami Kembangkan
+            </h2>
+
+            <p>
+                Taekwondo menjadi sarana pembentukan karakter,
+                kebersamaan, dan semangat berprestasi.
+            </p>
+
+        </div>
+
+
+        <div class="about-values-grid">
+
+            <article class="about-value-card">
+
+                <div class="about-value-number">
+                    01
+                </div>
+
+                <h3>
+                    Disiplin
+                </h3>
 
                 <p>
-                    Menjadi UKM Taekwondo yang aktif, profesional,
-                    berprestasi, dan mampu membentuk mahasiswa yang
-                    disiplin serta memiliki karakter yang kuat.
+                    Membentuk konsistensi, tanggung jawab,
+                    ketepatan waktu, serta sikap menghargai
+                    aturan dalam latihan maupun organisasi.
                 </p>
-            </div>
+
+            </article>
+
+
+            <article class="about-value-card">
+
+                <div class="about-value-number">
+                    02
+                </div>
+
+                <h3>
+                    Kebersamaan
+                </h3>
+
+                <p>
+                    Menumbuhkan solidaritas, kerja sama,
+                    rasa kekeluargaan, dan kepedulian
+                    antarsesama anggota.
+                </p>
+
+            </article>
+
+
+            <article class="about-value-card">
+
+                <div class="about-value-number">
+                    03
+                </div>
+
+                <h3>
+                    Prestasi
+                </h3>
+
+                <p>
+                    Mendorong setiap anggota untuk terus
+                    meningkatkan kemampuan dan mencapai
+                    hasil terbaik.
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+{{-- ========================================
+     STRUKTUR ORGANISASI
+======================================== --}}
+<section
+    id="struktur"
+    class="organization-section"
+>
+
+    <div class="container">
+
+        <div class="programs-header text-center">
+
+            <span class="section-subtitle">
+                ORGANISASI
+            </span>
+
+            <h2>
+                Struktur Kepengurusan
+            </h2>
+
+
+            @if ($activePeriod)
+
+                <p>
+                    Kepengurusan aktif
+                    <strong>
+                        {{ $activePeriod->period_name }}
+                    </strong>
+                </p>
+
+            @else
+
+                <p>
+                    Informasi kepengurusan aktif
+                    belum tersedia.
+                </p>
+
+            @endif
 
         </div>
 
 
-        <div class="about-page-section">
+        @if ($activePeriod)
 
-            <span class="about-number">
-                03
-            </span>
+            <div class="organization-period-card">
 
-            <div>
-                <h2>
-                    Misi
-                </h2>
+                <div>
 
-                <ul class="about-mission-list">
+                    <span>
+                        PERIODE AKTIF
+                    </span>
 
-                    <li>
-                        Meningkatkan kemampuan teknik dan fisik anggota.
-                    </li>
-
-                    <li>
-                        Membentuk karakter disiplin dan bertanggung jawab.
-                    </li>
-
-                    <li>
-                        Mendorong anggota untuk mengikuti kompetisi.
-                    </li>
-
-                    <li>
-                        Membangun organisasi yang aktif dan profesional.
-                    </li>
-
-                    <li>
-                        Menciptakan lingkungan latihan yang aman,
-                        positif, dan suportif.
-                    </li>
-
-                </ul>
-            </div>
-
-        </div>
-
-
-        <div class="about-page-section">
-
-            <span class="about-number">
-                04
-            </span>
-
-            <div>
-                <h2>
-                    Nilai Kami
-                </h2>
-
-                <div class="about-values">
-
-                    <div>
-                        <strong>
-                            Disiplin
-                        </strong>
-
-                        <p>
-                            Konsisten dalam latihan dan menjalankan
-                            tanggung jawab organisasi.
-                        </p>
-                    </div>
-
-                    <div>
-                        <strong>
-                            Prestasi
-                        </strong>
-
-                        <p>
-                            Terus berkembang dan berusaha memberikan
-                            hasil terbaik dalam setiap kompetisi.
-                        </p>
-                    </div>
-
-                    <div>
-                        <strong>
-                            Solidaritas
-                        </strong>
-
-                        <p>
-                            Saling mendukung dan berkembang sebagai
-                            satu keluarga.
-                        </p>
-                    </div>
-
-                    <div>
-                        <strong>
-                            Respect
-                        </strong>
-
-                        <p>
-                            Menghargai pelatih, senior, junior,
-                            lawan, dan seluruh anggota.
-                        </p>
-                    </div>
+                    <h3>
+                        {{ $activePeriod->period_name }}
+                    </h3>
 
                 </div>
+
+
+                <div class="organization-period-date">
+
+                    @if ($activePeriod->start_date)
+
+                        <span>
+                            {{ $activePeriod->start_date->format('d M Y') }}
+                        </span>
+
+                    @endif
+
+                    @if (
+                        $activePeriod->start_date &&
+                        $activePeriod->end_date
+                    )
+
+                        <span>
+                            —
+                        </span>
+
+                    @endif
+
+                    @if ($activePeriod->end_date)
+
+                        <span>
+                            {{ $activePeriod->end_date->format('d M Y') }}
+                        </span>
+
+                    @endif
+
+                </div>
+
             </div>
+
+
+            @if ($activePeriod->members->isNotEmpty())
+
+                <div class="organization-grid">
+
+                    @foreach ($activePeriod->members as $member)
+
+                        <article class="organization-card">
+
+                            <div class="organization-photo">
+
+                                @if ($member->photo)
+
+                                    <img
+                                        src="{{ asset('storage/' . $member->photo) }}"
+                                        alt="{{ $member->name }}"
+                                    >
+
+                                @else
+
+                                    <div class="organization-photo-placeholder">
+                                        {{ strtoupper(
+                                            mb_substr(
+                                                $member->name,
+                                                0,
+                                                1
+                                            )
+                                        ) }}
+                                    </div>
+
+                                @endif
+
+                            </div>
+
+
+                            <div class="organization-info">
+
+                                <span class="organization-position">
+                                    {{ $member->position }}
+                                </span>
+
+                                <h3>
+                                    {{ $member->name }}
+                                </h3>
+
+                            </div>
+
+                        </article>
+
+                    @endforeach
+
+                </div>
+
+            @else
+
+                <div class="about-empty-state">
+
+                    <h3>
+                        Data Pengurus Belum Tersedia
+                    </h3>
+
+                    <p>
+                        Periode kepengurusan sudah aktif,
+                        tetapi data anggota pengurus belum ditambahkan.
+                    </p>
+
+                </div>
+
+            @endif
+
+        @else
+
+            <div class="about-empty-state">
+
+                <h3>
+                    Periode Kepengurusan Belum Aktif
+                </h3>
+
+                <p>
+                    Informasi struktur organisasi akan tampil
+                    setelah periode kepengurusan diaktifkan
+                    melalui halaman admin.
+                </p>
+
+            </div>
+
+        @endif
+
+    </div>
+
+</section>
+
+
+{{-- ========================================
+     CTA
+======================================== --}}
+<section class="about-cta">
+
+    <div class="container">
+
+        <div class="about-cta-content">
+
+            <span class="section-subtitle">
+                BERGABUNG BERSAMA KAMI
+            </span>
+
+            <h2>
+                Siap Menjadi Bagian dari
+                UKM Taekwondo ITPLN?
+            </h2>
+
+            <p>
+                Kembangkan kemampuan, karakter,
+                kebugaran, dan pengalaman organisasi
+                bersama keluarga besar Taekwondo ITPLN.
+            </p>
+
+            <a
+                href="{{ route('membership.create') }}"
+                class="btn btn-primary btn-lg"
+            >
+                Daftar Menjadi Anggota
+            </a>
 
         </div>
 

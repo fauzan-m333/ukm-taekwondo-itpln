@@ -1,42 +1,779 @@
 /* ========================================
-   ATHLETES PAGE
+   ATHLETES & ACHIEVEMENTS
+   UKM TAEKWONDO ITPLN
 ======================================== */
-.athletes-page { padding: 100px 20px; background: #f5f5f5; min-height: 80vh; }
-.page-header { text-align: center; max-width: 700px; margin: 0 auto 60px; }
-.page-header h1 { font-size: 42px; margin-bottom: 15px; }
-.page-header p { color: #666; font-size: 16px; }
+
+
+/* ========================================
+   SHARED HERO
+======================================== */
+
+.athletes-hero,
+.achievements-hero {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 400px;
+
+    padding: 80px 0;
+
+    overflow: hidden;
+
+    color: var(--color-white);
+
+    background:
+        radial-gradient(
+            circle at 80% 40%,
+            rgba(229, 43, 47, 0.17),
+            transparent 34%
+        ),
+        linear-gradient(
+            135deg,
+            #111111,
+            #1c1c1c
+        );
+}
+
+.athletes-hero::before,
+.achievements-hero::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 4px;
+
+    background: var(--color-primary);
+}
+
+.athletes-hero-content,
+.achievements-hero-content {
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 800px;
+}
+
+.athletes-hero h1,
+.achievements-hero h1 {
+    margin-bottom: 20px;
+
+    color: var(--color-white);
+
+    font-size: clamp(
+        2.8rem,
+        6vw,
+        4.8rem
+    );
+
+    line-height: 1.04;
+
+    text-transform: uppercase;
+}
+
+.athletes-hero p,
+.achievements-hero p {
+    max-width: 720px;
+
+    margin: 0;
+
+    color: #d4d4d8;
+
+    font-size: 1.1rem;
+
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   CONTENT
+======================================== */
+
+.athletes-content,
+.achievements-content {
+    padding: 96px 0;
+
+    background: var(--color-background);
+}
+
+
+/* ========================================
+   ATHLETE GRID
+======================================== */
 
 .athletes-grid {
-    max-width: 1200px;
-    margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 25px;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 24px;
 }
 
-.athlete-card .card-body { padding: 25px; }
-.athlete-meta { 
-    display: flex; 
-    justify-content: space-between; 
-    border-top: 1px solid #eee; 
-    padding-top: 15px; 
-    margin-top: 15px; 
-    font-size: 13px; 
-    color: #777; 
+
+/* ========================================
+   ATHLETE CARD
+======================================== */
+
+.athlete-card {
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    min-width: 0;
+
+    background: var(--color-white);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        border-color var(--transition);
 }
 
-/* Admin Table Style for Athletes */
-.admin-table-wrapper { overflow-x: auto; background: white; border: 1px solid #eee; border-radius: 8px; }
-.admin-table { width: 100%; border-collapse: collapse; min-width: 800px; }
-.admin-table th { background: #111; color: white; padding: 16px; text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
-.admin-table td { padding: 16px; border-bottom: 1px solid #eee; font-size: 14px; }
-.admin-table tr:hover { background: #fafafa; }
+.athlete-card:hover {
+    transform: translateY(-6px);
 
-.btn-sm { padding: 6px 12px; font-size: 12px; border-radius: 4px; }
-.btn-edit { background: #eee; color: #111; margin-right: 5px; }
-.btn-delete { background: #d32f2f; color: white; }
+    border-color:
+        rgba(229, 43, 47, 0.22);
 
-@media (max-width: 650px) {
-    .page-header h1 { font-size: 32px; }
-    .athletes-grid { grid-template-columns: 1fr; }
+    box-shadow: var(--shadow-md);
+}
+
+
+/* ========================================
+   ATHLETE PHOTO
+======================================== */
+
+.athlete-photo {
+    display: block;
+
+    width: 100%;
+    height: 310px;
+
+    overflow: hidden;
+
+    background: #e5e5e7;
+}
+
+.athlete-photo img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition: transform var(--transition-slow);
+}
+
+.athlete-card:hover
+.athlete-photo img {
+    transform: scale(1.045);
+}
+
+.athlete-photo-placeholder {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    color: var(--color-white);
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--color-primary),
+            var(--color-primary-dark)
+        );
+
+    font-size: 5rem;
+    font-weight: 800;
+}
+
+
+/* ========================================
+   ATHLETE BODY
+======================================== */
+
+.athlete-body {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    padding: 22px;
+}
+
+.athlete-status {
+    display: inline-flex;
+
+    align-self: flex-start;
+
+    margin-bottom: 10px;
+
+    color: var(--color-primary);
+
+    font-size: 0.69rem;
+    font-weight: 800;
+
+    letter-spacing: 0.09em;
+}
+
+.athlete-name {
+    margin-bottom: 8px;
+
+    color: var(--color-dark);
+
+    font-size: 1.22rem;
+
+    line-height: 1.35;
+}
+
+.athlete-name a:hover {
+    color: var(--color-primary);
+}
+
+.athlete-belt {
+    margin-bottom: 12px;
+
+    color: var(--color-dark);
+
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.athlete-summary {
+    flex-grow: 1;
+
+    color: var(--color-text-soft);
+
+    font-size: 0.92rem;
+
+    line-height: 1.7;
+}
+
+.athlete-body .text-link {
+    margin-top: auto;
+}
+
+
+/* ========================================
+   EMPTY & PAGINATION
+======================================== */
+
+.athletes-empty-state {
+    grid-column: 1 / -1;
+
+    padding: 48px 32px;
+
+    background: var(--color-white);
+
+    border:
+        1px dashed
+        var(--color-border-dark);
+
+    border-radius: var(--radius-lg);
+
+    text-align: center;
+}
+
+.athletes-empty-state h3 {
+    margin-bottom: 10px;
+
+    color: var(--color-dark);
+}
+
+.athletes-empty-state p {
+    margin: 0;
+
+    color: var(--color-text-soft);
+}
+
+.athletes-pagination {
+    margin-top: 46px;
+}
+
+
+/* ========================================
+   ATHLETE DETAIL HERO
+======================================== */
+
+.athlete-detail-hero {
+    padding: 82px 0;
+
+    color: var(--color-white);
+
+    background:
+        radial-gradient(
+            circle at 75% 40%,
+            rgba(229, 43, 47, 0.16),
+            transparent 34%
+        ),
+        linear-gradient(
+            135deg,
+            #111111,
+            #1c1c1c
+        );
+}
+
+.athlete-back-link {
+    display: inline-flex;
+
+    margin-bottom: 34px;
+
+    color: #b5b5ba;
+
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.athlete-back-link:hover {
+    color: var(--color-white);
+
+    transform: translateX(-3px);
+}
+
+
+/* ========================================
+   ATHLETE PROFILE
+======================================== */
+
+.athlete-profile-grid {
+    display: grid;
+
+    grid-template-columns:
+        360px
+        minmax(0, 1fr);
+
+    gap: 58px;
+
+    align-items: center;
+}
+
+.athlete-profile-photo {
+    width: 100%;
+    height: 450px;
+
+    overflow: hidden;
+
+    background: #292929;
+
+    border-radius: var(--radius-xl);
+
+    box-shadow: var(--shadow-lg);
+}
+
+.athlete-profile-photo img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.athlete-profile-placeholder {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    color: var(--color-white);
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--color-primary),
+            var(--color-primary-dark)
+        );
+
+    font-size: 7rem;
+    font-weight: 800;
+}
+
+.athlete-profile-info h1 {
+    margin-bottom: 28px;
+
+    color: var(--color-white);
+
+    font-size: clamp(
+        2.6rem,
+        5vw,
+        4.6rem
+    );
+}
+
+
+/* ========================================
+   META
+======================================== */
+
+.athlete-meta {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+
+    margin-bottom: 30px;
+}
+
+.athlete-meta-item {
+    padding: 15px 17px;
+
+    background: rgba(255, 255, 255, 0.07);
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.1);
+
+    border-radius: var(--radius-md);
+}
+
+.athlete-meta-item span {
+    display: block;
+
+    margin-bottom: 3px;
+
+    color: #a1a1aa;
+
+    font-size: 0.7rem;
+    font-weight: 700;
+
+    text-transform: uppercase;
+}
+
+.athlete-meta-item strong {
+    color: var(--color-white);
+
+    font-size: 0.92rem;
+}
+
+.athlete-biography h2 {
+    color: var(--color-white);
+
+    font-size: 1.25rem;
+}
+
+.athlete-biography p {
+    margin: 0;
+
+    color: #c7c7cc;
+
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   ACHIEVEMENT SECTION
+======================================== */
+
+.athlete-achievements-section {
+    padding: 96px 0;
+
+    background: var(--color-background);
+}
+
+.achievement-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 28px;
+}
+
+
+/* ========================================
+   ACHIEVEMENT CARD
+======================================== */
+
+.achievement-card {
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background: var(--color-white);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        border-color var(--transition);
+}
+
+.achievement-card:hover {
+    transform: translateY(-5px);
+
+    border-color:
+        rgba(229, 43, 47, 0.22);
+
+    box-shadow: var(--shadow-md);
+}
+
+.achievement-image {
+    width: 100%;
+    height: 240px;
+
+    overflow: hidden;
+
+    background: #e5e5e7;
+}
+
+.achievement-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform var(--transition-slow);
+}
+
+.achievement-card:hover
+.achievement-image img {
+    transform: scale(1.04);
+}
+
+.achievement-placeholder {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    color: rgba(255, 255, 255, 0.75);
+
+    background:
+        linear-gradient(
+            135deg,
+            #171717,
+            #2a2a2a
+        );
+}
+
+.achievement-placeholder span {
+    font-size: 0.78rem;
+    font-weight: 800;
+
+    letter-spacing: 0.15em;
+}
+
+
+/* ========================================
+   ACHIEVEMENT BODY
+======================================== */
+
+.achievement-body {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    padding: 24px;
+}
+
+.achievement-meta {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 14px;
+}
+
+.achievement-meta span {
+    color: var(--color-primary);
+
+    font-size: 0.7rem;
+    font-weight: 800;
+
+    letter-spacing: 0.07em;
+}
+
+.achievement-body h2,
+.achievement-body h3 {
+    margin-bottom: 13px;
+
+    color: var(--color-dark);
+
+    font-size: 1.25rem;
+
+    line-height: 1.35;
+}
+
+.achievement-athlete,
+.achievement-level,
+.achievement-category {
+    margin-bottom: 9px;
+
+    color: var(--color-text-soft);
+
+    font-size: 0.9rem;
+}
+
+.achievement-athlete a {
+    color: var(--color-primary);
+
+    font-weight: 700;
+}
+
+.achievement-athlete a:hover {
+    color: var(--color-primary-dark);
+}
+
+.achievement-description {
+    margin-top: auto;
+    margin-bottom: 0;
+
+    color: var(--color-text-soft);
+
+    line-height: 1.72;
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1050px) {
+
+    .athletes-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+
+@media (max-width: 900px) {
+
+    .athletes-hero,
+    .achievements-hero {
+        min-height: 360px;
+
+        padding: 70px 0;
+    }
+
+    .athletes-content,
+    .achievements-content,
+    .athlete-achievements-section {
+        padding: 74px 0;
+    }
+
+    .athletes-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .athlete-profile-grid {
+        grid-template-columns:
+            280px
+            minmax(0, 1fr);
+
+        gap: 36px;
+    }
+
+    .athlete-profile-photo {
+        height: 380px;
+    }
+
+    .achievement-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 640px) {
+
+    .athletes-hero,
+    .achievements-hero {
+        min-height: auto;
+
+        padding: 64px 0;
+    }
+
+    .athletes-hero h1,
+    .achievements-hero h1 {
+        font-size: clamp(
+            2.4rem,
+            13vw,
+            3.4rem
+        );
+    }
+
+    .athletes-hero p,
+    .achievements-hero p {
+        font-size: 1rem;
+    }
+
+    .athletes-content,
+    .achievements-content,
+    .athlete-achievements-section {
+        padding: 56px 0;
+    }
+
+    .athletes-grid,
+    .achievement-grid {
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+    }
+
+    .athlete-photo {
+        height: 360px;
+    }
+
+    .athlete-detail-hero {
+        padding: 56px 0;
+    }
+
+    .athlete-profile-grid {
+        grid-template-columns: 1fr;
+
+        gap: 32px;
+    }
+
+    .athlete-profile-photo {
+        max-width: 420px;
+        height: 480px;
+
+        margin: 0 auto;
+    }
+
+    .athlete-meta {
+        grid-template-columns: 1fr;
+    }
+
+    .achievement-image {
+        height: 220px;
+    }
+
 }

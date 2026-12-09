@@ -1,143 +1,142 @@
 <?php
 
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\MembershipRegistrationController;
+use App\Http\Controllers\PublicSite\AchievementController;
+use App\Http\Controllers\PublicSite\AnnouncementController;
+use App\Http\Controllers\PublicSite\AthleteController;
+use App\Http\Controllers\PublicSite\ContactController;
+use App\Http\Controllers\PublicSite\EventController;
+use App\Http\Controllers\PublicSite\GalleryController;
+use App\Http\Controllers\PublicSite\HomeController;
+use App\Http\Controllers\PublicSite\OrganizationController;
+use App\Http\Controllers\PublicSite\ScheduleController;
 use Illuminate\Support\Facades\Route;
 
-use App\Http\Controllers\AthleteController;
-use App\Http\Controllers\ActivityController;
-use App\Http\Controllers\ScheduleController;
-use App\Http\Controllers\AuthController;
-use App\Http\Controllers\DashboardController;
+/*
+|--------------------------------------------------------------------------
+| Public Website
+|--------------------------------------------------------------------------
+*/
+
+Route::get(
+    '/',
+    [HomeController::class, 'index']
+)->name('home');
+
+Route::get(
+    '/tentang',
+    [OrganizationController::class, 'index']
+)->name('tentang');
+
+Route::get(
+    '/atlet',
+    [AthleteController::class, 'index']
+)->name('atlet');
+
+Route::get(
+    '/atlet/{slug}',
+    [AthleteController::class, 'show']
+)->name('atlet.show');
+
+Route::get(
+    '/jadwal',
+    [ScheduleController::class, 'index']
+)->name('jadwal');
+
+Route::get(
+    '/kegiatan',
+    [EventController::class, 'index']
+)->name('kegiatan');
+
+Route::get(
+    '/kegiatan/{event:slug}',
+    [EventController::class, 'show']
+)->name('kegiatan.show');
+
+Route::get(
+    '/berita',
+    [AnnouncementController::class, 'index']
+)->name('berita');
+
+Route::get(
+    '/berita/{slug}',
+    [AnnouncementController::class, 'show']
+)->name('berita.show');
+
+Route::get(
+    '/prestasi',
+    [AchievementController::class, 'index']
+)->name('prestasi');
+
+Route::get(
+    '/galeri',
+    [GalleryController::class, 'index']
+)->name('galeri');
+
+Route::get(
+    '/galeri/{galleryAlbum:slug}',
+    [GalleryController::class, 'show']
+)->name('galeri.show');
+
+Route::get(
+    '/kontak',
+    [ContactController::class, 'create']
+)->name('kontak');
+
+Route::post(
+    '/kontak',
+    [ContactController::class, 'store']
+)
+    ->middleware('throttle:5,1')
+    ->name('kontak.store');
 
 
 
-// ========================================
-// PUBLIC
-// ========================================
 
-Route::view('/', 'home')
-    ->name('home');
+/*
+|--------------------------------------------------------------------------
+| Membership Registration
+|--------------------------------------------------------------------------
+*/
 
-Route::view('/tentang', 'tentang')
-    ->name('tentang');
+Route::get(
+    '/pendaftaran',
+    [MembershipRegistrationController::class, 'create']
+)->name('membership.create');
 
-Route::view('/kontak', 'kontak')
-    ->name('kontak');
+Route::post(
+    '/pendaftaran',
+    [MembershipRegistrationController::class, 'store']
+)
+    ->middleware('throttle:5,1')
+    ->name('membership.store');
 
+/*
+|--------------------------------------------------------------------------
+| Authentication
+|--------------------------------------------------------------------------
+*/
 
-// ========================================
-// AUTHENTICATION
-// ========================================
+Route::middleware('guest')->group(function (): void {
 
-Route::get('/login', [AuthController::class, 'showLogin'])
-    ->name('login');
+    Route::get(
+        '/login',
+        [AuthController::class, 'showLogin']
+    )->name('login');
 
-Route::post('/login', [AuthController::class, 'login'])
-    ->name('login.process');
+    Route::post(
+        '/login',
+        [AuthController::class, 'login']
+    )
+        ->middleware('throttle:5,1')
+        ->name('login.process');
 
-Route::post('/logout', [AuthController::class, 'logout'])
+});
+
+Route::post(
+    '/logout',
+    [AuthController::class, 'logout']
+)
+    ->middleware('auth')
     ->name('logout');
-
-
-// ========================================
-// ATLET - PUBLIC
-// ========================================
-
-Route::get('/atlet', [AthleteController::class, 'index'])
-    ->name('atlet');
-
-
-// ========================================
-// ATLET - ADMIN ONLY
-// ========================================
-
-Route::middleware('admin')->group(function () {
-
-    Route::get('/atlet/create', [AthleteController::class, 'create'])
-        ->name('atlet.create');
-
-    Route::post('/atlet', [AthleteController::class, 'store'])
-        ->name('atlet.store');
-
-    Route::get('/atlet/{athlete}/edit', [AthleteController::class, 'edit'])
-        ->name('atlet.edit');
-
-    Route::put('/atlet/{athlete}', [AthleteController::class, 'update'])
-        ->name('atlet.update');
-
-    Route::delete('/atlet/{athlete}', [AthleteController::class, 'destroy'])
-        ->name('atlet.destroy');
-
-});
-
-
-// ========================================
-// KEGIATAN - PUBLIC
-// ========================================
-
-Route::get('/kegiatan', [ActivityController::class, 'index'])
-    ->name('kegiatan');
-
-
-// ========================================
-// KEGIATAN - ADMIN ONLY
-// ========================================
-
-Route::middleware('admin')->group(function () {
-
-    Route::get('/kegiatan/create', [ActivityController::class, 'create'])
-        ->name('kegiatan.create');
-
-    Route::post('/kegiatan', [ActivityController::class, 'store'])
-        ->name('kegiatan.store');
-
-    Route::get('/kegiatan/{activity}/edit', [ActivityController::class, 'edit'])
-        ->name('kegiatan.edit');
-
-    Route::put('/kegiatan/{activity}', [ActivityController::class, 'update'])
-        ->name('kegiatan.update');
-
-    Route::delete('/kegiatan/{activity}', [ActivityController::class, 'destroy'])
-        ->name('kegiatan.destroy');
-
-});
-
-
-// ========================================
-// JADWAL - PUBLIC
-// ========================================
-
-Route::get('/jadwal', [ScheduleController::class, 'index'])
-    ->name('jadwal');
-
-
-// ========================================
-// JADWAL - ADMIN ONLY
-// ========================================
-
-Route::middleware('admin')->group(function () {
-
-    Route::get('/jadwal/create', [ScheduleController::class, 'create'])
-        ->name('jadwal.create');
-
-    Route::post('/jadwal', [ScheduleController::class, 'store'])
-        ->name('jadwal.store');
-
-    Route::get('/jadwal/{jadwal}/edit', [ScheduleController::class, 'edit'])
-        ->name('jadwal.edit');
-
-    Route::put('/jadwal/{jadwal}', [ScheduleController::class, 'update'])
-        ->name('jadwal.update');
-
-    Route::delete('/jadwal/{jadwal}', [ScheduleController::class, 'destroy'])
-        ->name('jadwal.destroy');
-
-});
-
-
-// ========================================
-// ADMIN DASHBOARD
-// ========================================
-
-Route::get('/admin', [DashboardController::class, 'index'])
-    ->middleware('admin')
-    ->name('admin.dashboard');

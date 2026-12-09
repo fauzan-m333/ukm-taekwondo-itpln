@@ -1,262 +1,168 @@
-```blade
 @extends('layouts.app')
 
-@section('title', 'Data Atlet')
+@section('title', 'Atlet - UKM Taekwondo ITPLN')
 
 @section('content')
 
 <section class="athletes-page">
 
-    <div class="athletes-page-header">
+    <div class="athletes-hero">
 
-        <p class="section-subtitle">
-            DATA ATLET
-        </p>
+        <div class="container">
 
-        <h1>
-            Atlet UKM Taekwondo ITPLN
-        </h1>
+            <div class="athletes-hero-content">
 
-        <p>
-            Daftar atlet dan anggota UKM Taekwondo ITPLN.
-        </p>
+                <span class="section-subtitle">
+                    ATLET
+                </span>
+
+                <h1>
+                    Atlet Taekwondo ITPLN
+                </h1>
+
+                <p>
+                    Kenali para atlet aktif yang berlatih,
+                    berkembang, dan membawa semangat
+                    UKM Taekwondo ITPLN.
+                </p>
+
+            </div>
+
+        </div>
 
     </div>
 
 
-    <div class="athletes-page-container">
+    <div class="athletes-content">
 
-        @if (session('success'))
+        <div class="container">
 
-            <div class="success-message">
-                {{ session('success') }}
-            </div>
+            <div class="programs-header text-center">
 
-        @endif
-
-
-        <div class="athletes-page-toolbar">
-
-            <div>
-                <strong>
-                    {{ $athletes->count() }}
-                </strong>
-
-                Atlet Terdaftar
-            </div>
-
-
-            {{-- Tombol tambah hanya untuk admin --}}
-
-            @auth
-
-                @if (auth()->user()->role === 'admin')
-
-                    <a
-                        href="{{ route('atlet.create') }}"
-                        class="btn-primary"
-                    >
-                        + Tambah Atlet
-                    </a>
-
-                @endif
-
-            @endauth
-
-        </div>
-
-
-        @if ($athletes->count())
-
-            <div class="athletes-table-wrapper">
-
-                <table class="athletes-table">
-
-                    <thead>
-
-                        <tr>
-
-                            <th>
-                                #
-                            </th>
-
-                            <th>
-                                Nama
-                            </th>
-
-                            <th>
-                                NIM
-                            </th>
-
-                            <th>
-                                Gender
-                            </th>
-
-                            <th>
-                                Kategori
-                            </th>
-
-                            <th>
-                                Kelas
-                            </th>
-
-                            <th>
-                                Prestasi
-                            </th>
-
-
-                            {{-- Kolom aksi hanya untuk admin --}}
-
-                            @auth
-
-                                @if (auth()->user()->role === 'admin')
-
-                                    <th>
-                                        Aksi
-                                    </th>
-
-                                @endif
-
-                            @endauth
-
-                        </tr>
-
-                    </thead>
-
-
-                    <tbody>
-
-                        @foreach ($athletes as $athlete)
-
-                            <tr>
-
-                                <td>
-                                    {{ $loop->iteration }}
-                                </td>
-
-                                <td>
-                                    <strong>
-                                        {{ $athlete->name }}
-                                    </strong>
-                                </td>
-
-                                <td>
-                                    {{ $athlete->nim ?? '-' }}
-                                </td>
-
-                                <td>
-                                    {{ $athlete->gender ?? '-' }}
-                                </td>
-
-                                <td>
-                                    {{ $athlete->category ?? '-' }}
-                                </td>
-
-                                <td>
-                                    {{ $athlete->weight_class ?? '-' }}
-                                </td>
-
-                                <td>
-                                    {{ $athlete->achievement ?? '-' }}
-                                </td>
-
-
-                                {{-- Aksi hanya untuk admin --}}
-
-                                @auth
-
-                                    @if (auth()->user()->role === 'admin')
-
-                                        <td>
-
-                                            <div class="athlete-actions">
-
-                                                <a
-                                                    href="{{ route('atlet.edit', $athlete) }}"
-                                                    class="btn-edit"
-                                                >
-                                                    Edit
-                                                </a>
-
-
-                                                <form
-                                                    action="{{ route('atlet.destroy', $athlete) }}"
-                                                    method="POST"
-                                                    onsubmit="return confirm('Yakin ingin menghapus atlet ini?')"
-                                                >
-
-                                                    @csrf
-
-                                                    @method('DELETE')
-
-                                                    <button
-                                                        type="submit"
-                                                        class="btn-delete"
-                                                    >
-                                                        Hapus
-                                                    </button>
-
-                                                </form>
-
-                                            </div>
-
-                                        </td>
-
-                                    @endif
-
-                                @endauth
-
-                            </tr>
-
-                        @endforeach
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        @else
-
-            <div class="empty-athletes">
-
-                <div class="empty-icon">
-                    🥋
-                </div>
+                <span class="section-subtitle">
+                    ATLET AKTIF
+                </span>
 
                 <h2>
-                    Belum ada atlet
+                    Keluarga Taekwondo ITPLN
                 </h2>
 
                 <p>
-                    Belum ada data atlet yang terdaftar.
+                    Profil atlet aktif UKM Taekwondo
+                    Institut Teknologi PLN.
                 </p>
-
-
-                {{-- Tombol tambah hanya untuk admin --}}
-
-                @auth
-
-                    @if (auth()->user()->role === 'admin')
-
-                        <a
-                            href="{{ route('atlet.create') }}"
-                            class="btn-primary"
-                        >
-                            Tambah Atlet
-                        </a>
-
-                    @endif
-
-                @endauth
 
             </div>
 
-        @endif
+
+            <div class="athletes-grid">
+
+                @forelse ($athletes as $athlete)
+
+                    <article class="athlete-card">
+
+                        <a
+                            href="{{ route('atlet.show', $athlete->slug) }}"
+                            class="athlete-photo"
+                        >
+
+                            @if ($athlete->photo)
+
+                                <img
+                                    src="{{ asset('storage/' . $athlete->photo) }}"
+                                    alt="{{ $athlete->name }}"
+                                >
+
+                            @else
+
+                                <div class="athlete-photo-placeholder">
+                                    {{ strtoupper(mb_substr($athlete->name, 0, 1)) }}
+                                </div>
+
+                            @endif
+
+                        </a>
+
+
+                        <div class="athlete-body">
+
+                            <span class="athlete-status">
+                                ATLET AKTIF
+                            </span>
+
+                            <h2 class="athlete-name">
+
+                                <a href="{{ route('atlet.show', $athlete->slug) }}">
+                                    {{ $athlete->name }}
+                                </a>
+
+                            </h2>
+
+
+                            @if ($athlete->belt_level)
+
+                                <p class="athlete-belt">
+                                    {{ $athlete->belt_level }}
+                                </p>
+
+                            @endif
+
+
+                            @if ($athlete->bio)
+
+                                <p class="athlete-summary">
+                                    {{ \Illuminate\Support\Str::limit(
+                                        $athlete->bio,
+                                        120
+                                    ) }}
+                                </p>
+
+                            @endif
+
+
+                            <a
+                                href="{{ route('atlet.show', $athlete->slug) }}"
+                                class="text-link"
+                            >
+                                Lihat Profil →
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                @empty
+
+                    <div class="athletes-empty-state">
+
+                        <h3>
+                            Belum Ada Atlet Aktif
+                        </h3>
+
+                        <p>
+                            Data atlet akan tampil setelah
+                            ditambahkan oleh pengurus.
+                        </p>
+
+                    </div>
+
+                @endforelse
+
+            </div>
+
+
+            @if ($athletes->hasPages())
+
+                <div class="athletes-pagination">
+                    {{ $athletes->links() }}
+                </div>
+
+            @endif
+
+        </div>
 
     </div>
 
 </section>
 
 @endsection
-```

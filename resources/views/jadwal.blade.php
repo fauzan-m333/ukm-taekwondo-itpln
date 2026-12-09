@@ -1,242 +1,219 @@
-```blade
 @extends('layouts.app')
 
-@section('title', 'Jadwal')
+@section('title', 'Jadwal Latihan - UKM Taekwondo ITPLN')
 
 @section('content')
 
 <section class="schedule-page">
 
-    <div class="schedule-page-header">
+    <div class="schedule-hero">
 
-        <p class="section-subtitle">
-            JADWAL
-        </p>
+        <div class="container">
 
-        <h1>
-            Jadwal UKM Taekwondo ITPLN
-        </h1>
+            <div class="schedule-hero-content">
 
-        <p>
-            Jadwal latihan dan kegiatan rutin UKM Taekwondo ITPLN.
-        </p>
+                <span class="section-subtitle">
+                    PROGRAM LATIHAN
+                </span>
+
+                <h1>
+                    Jadwal Latihan
+                </h1>
+
+                <p>
+                    Ikuti latihan rutin UKM Taekwondo ITPLN
+                    untuk meningkatkan kemampuan teknik,
+                    kebugaran, disiplin, dan kesiapan berprestasi.
+                </p>
+
+            </div>
+
+        </div>
 
     </div>
 
 
-    <div class="schedule-page-container">
+    <div class="schedule-content">
 
-        @if (session('success'))
+        <div class="container">
 
-            <div class="success-message">
-                {{ session('success') }}
-            </div>
+            <div class="programs-header text-center">
 
-        @endif
-
-
-        <div class="schedule-page-toolbar">
-
-            <div>
-                <strong>
-                    {{ $schedules->count() }}
-                </strong>
-
-                Jadwal Terdaftar
-            </div>
-
-
-            {{-- Tombol tambah hanya untuk admin --}}
-
-            @auth
-
-                @if (auth()->user()->role === 'admin')
-
-                    <a
-                        href="{{ route('jadwal.create') }}"
-                        class="btn-primary"
-                    >
-                        + Tambah Jadwal
-                    </a>
-
-                @endif
-
-            @endauth
-
-        </div>
-
-
-        @if ($schedules->count())
-
-            <div class="schedule-table-wrapper">
-
-                <table class="schedule-table">
-
-                    <thead>
-
-                        <tr>
-
-                            <th>#</th>
-
-                            <th>Hari</th>
-
-                            <th>Waktu</th>
-
-                            <th>Kegiatan</th>
-
-                            <th>Lokasi</th>
-
-                            <th>Deskripsi</th>
-
-
-                            {{-- Kolom aksi hanya untuk admin --}}
-
-                            @auth
-
-                                @if (auth()->user()->role === 'admin')
-
-                                    <th>Aksi</th>
-
-                                @endif
-
-                            @endauth
-
-                        </tr>
-
-                    </thead>
-
-
-                    <tbody>
-
-                        @foreach ($schedules as $schedule)
-
-                            <tr>
-
-                                <td>
-                                    {{ $loop->iteration }}
-                                </td>
-
-                                <td>
-                                    <strong>
-                                        {{ $schedule->day }}
-                                    </strong>
-                                </td>
-
-                                <td>
-                                    {{ \Carbon\Carbon::parse($schedule->start_time)->format('H:i') }}
-                                    -
-                                    {{ \Carbon\Carbon::parse($schedule->end_time)->format('H:i') }}
-                                </td>
-
-                                <td>
-                                    {{ $schedule->activity }}
-                                </td>
-
-                                <td>
-                                    {{ $schedule->location }}
-                                </td>
-
-                                <td>
-                                    {{ $schedule->description ?? '-' }}
-                                </td>
-
-
-                                {{-- Aksi hanya untuk admin --}}
-
-                                @auth
-
-                                    @if (auth()->user()->role === 'admin')
-
-                                        <td>
-
-                                            <div class="schedule-actions">
-
-                                                <a
-                                                    href="{{ route('jadwal.edit', $schedule) }}"
-                                                    class="btn-edit"
-                                                >
-                                                    Edit
-                                                </a>
-
-
-                                                <form
-                                                    action="{{ route('jadwal.destroy', $schedule) }}"
-                                                    method="POST"
-                                                    onsubmit="return confirm('Yakin ingin menghapus jadwal ini?')"
-                                                >
-
-                                                    @csrf
-
-                                                    @method('DELETE')
-
-                                                    <button
-                                                        type="submit"
-                                                        class="btn-delete"
-                                                    >
-                                                        Hapus
-                                                    </button>
-
-                                                </form>
-
-                                            </div>
-
-                                        </td>
-
-                                    @endif
-
-                                @endauth
-
-                            </tr>
-
-                        @endforeach
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        @else
-
-            <div class="empty-schedules">
-
-                <div class="empty-icon">
-                    🥋
-                </div>
+                <span class="section-subtitle">
+                    JADWAL AKTIF
+                </span>
 
                 <h2>
-                    Belum ada jadwal
+                    Waktu dan Lokasi Latihan
                 </h2>
 
                 <p>
-                    Belum ada data jadwal yang terdaftar.
+                    Berikut jadwal latihan aktif
+                    UKM Taekwondo Institut Teknologi PLN.
                 </p>
-
-
-                {{-- Tombol tambah hanya untuk admin --}}
-
-                @auth
-
-                    @if (auth()->user()->role === 'admin')
-
-                        <a
-                            href="{{ route('jadwal.create') }}"
-                            class="btn-primary"
-                        >
-                            Tambah Jadwal
-                        </a>
-
-                    @endif
-
-                @endauth
 
             </div>
 
-        @endif
+
+            <div class="schedule-list-wrapper">
+
+                @forelse ($schedules as $schedule)
+
+                    <article class="schedule-card">
+
+                        <div class="schedule-day-col">
+
+                            <span class="schedule-day-label">
+
+                                @switch($schedule->day_of_week)
+
+                                    @case(1)
+                                        SENIN
+                                        @break
+
+                                    @case(2)
+                                        SELASA
+                                        @break
+
+                                    @case(3)
+                                        RABU
+                                        @break
+
+                                    @case(4)
+                                        KAMIS
+                                        @break
+
+                                    @case(5)
+                                        JUMAT
+                                        @break
+
+                                    @case(6)
+                                        SABTU
+                                        @break
+
+                                    @case(7)
+                                        MINGGU
+                                        @break
+
+                                @endswitch
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="schedule-info-col">
+
+                            <div class="schedule-main-info">
+
+                                <h3 class="schedule-title">
+                                    Latihan Taekwondo
+                                </h3>
+
+                                <p class="schedule-time">
+                                    {{ substr($schedule->time_start, 0, 5) }}
+                                    —
+                                    {{ substr($schedule->time_end, 0, 5) }}
+                                    WIB
+                                </p>
+
+                            </div>
+
+
+                            <div class="schedule-detail-grid">
+
+                                @if ($schedule->location)
+
+                                    <div class="schedule-detail">
+
+                                        <span class="schedule-detail-label">
+                                            Lokasi
+                                        </span>
+
+                                        <strong>
+                                            {{ $schedule->location }}
+                                        </strong>
+
+                                    </div>
+
+                                @endif
+
+
+                                @if ($schedule->notes)
+
+                                    <div class="schedule-detail">
+
+                                        <span class="schedule-detail-label">
+                                            Keterangan
+                                        </span>
+
+                                        <p>
+                                            {{ $schedule->notes }}
+                                        </p>
+
+                                    </div>
+
+                                @endif
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                @empty
+
+                    <div class="schedule-empty-state">
+
+                        <h3>
+                            Jadwal Belum Tersedia
+                        </h3>
+
+                        <p>
+                            Jadwal latihan aktif belum ditambahkan.
+                            Silakan kunjungi kembali halaman ini
+                            untuk informasi terbaru.
+                        </p>
+
+                    </div>
+
+                @endforelse
+
+            </div>
+
+
+            <div class="schedule-cta">
+
+                <div>
+
+                    <span class="section-subtitle">
+                        INGIN BERGABUNG?
+                    </span>
+
+                    <h2>
+                        Mulai Latihan Bersama Kami
+                    </h2>
+
+                    <p>
+                        Daftarkan diri dan jadilah bagian dari
+                        keluarga besar UKM Taekwondo ITPLN.
+                    </p>
+
+                </div>
+
+                <a
+                    href="{{ route('membership.create') }}"
+                    class="btn btn-primary btn-lg"
+                >
+                    Daftar Sekarang
+                </a>
+
+            </div>
+
+        </div>
 
     </div>
 
 </section>
 
 @endsection
-```

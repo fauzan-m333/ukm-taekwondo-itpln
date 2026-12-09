@@ -1,240 +1,208 @@
-```blade
 @extends('layouts.app')
 
-@section('title', 'Kegiatan')
+@section('title', 'Kegiatan - UKM Taekwondo ITPLN')
 
 @section('content')
 
 <section class="activities-page">
 
-    <div class="activities-page-header">
+    <div class="activities-hero">
 
-        <p class="section-subtitle">
-            KEGIATAN
-        </p>
+        <div class="container">
 
-        <h1>
-            Kegiatan UKM Taekwondo ITPLN
-        </h1>
+            <div class="activities-hero-content">
 
-        <p>
-            Informasi latihan, kompetisi, dan kegiatan UKM Taekwondo ITPLN.
-        </p>
+                <span class="section-subtitle">
+                    KEGIATAN
+                </span>
+
+                <h1>
+                    Kegiatan UKM Taekwondo
+                </h1>
+
+                <p>
+                    Temukan berbagai agenda, latihan khusus,
+                    kejuaraan, dan kegiatan organisasi
+                    UKM Taekwondo ITPLN.
+                </p>
+
+            </div>
+
+        </div>
 
     </div>
 
 
-    <div class="activities-page-container">
+    <div class="activities-content">
 
-        @if (session('success'))
+        <div class="container">
 
-            <div class="success-message">
-                {{ session('success') }}
-            </div>
+            <div class="programs-header text-center">
 
-        @endif
-
-
-        <div class="activities-page-toolbar">
-
-            <div>
-                <strong>
-                    {{ $activities->count() }}
-                </strong>
-
-                Kegiatan Terdaftar
-            </div>
-
-
-            {{-- Tombol tambah hanya untuk admin --}}
-
-            @auth
-
-                @if (auth()->user()->role === 'admin')
-
-                    <a
-                        href="{{ route('kegiatan.create') }}"
-                        class="btn-primary"
-                    >
-                        + Tambah Kegiatan
-                    </a>
-
-                @endif
-
-            @endauth
-
-        </div>
-
-
-        @if ($activities->count())
-
-            <div class="activities-table-wrapper">
-
-                <table class="activities-table">
-
-                    <thead>
-
-                        <tr>
-
-                            <th>#</th>
-
-                            <th>Nama Kegiatan</th>
-
-                            <th>Kategori</th>
-
-                            <th>Deskripsi</th>
-
-                            <th>Tanggal</th>
-
-                            <th>Lokasi</th>
-
-
-                            {{-- Kolom aksi hanya untuk admin --}}
-
-                            @auth
-
-                                @if (auth()->user()->role === 'admin')
-
-                                    <th>Aksi</th>
-
-                                @endif
-
-                            @endauth
-
-                        </tr>
-
-                    </thead>
-
-
-                    <tbody>
-
-                        @foreach ($activities as $activity)
-
-                            <tr>
-
-                                <td>
-                                    {{ $loop->iteration }}
-                                </td>
-
-                                <td>
-                                    <strong>
-                                        {{ $activity->title }}
-                                    </strong>
-                                </td>
-
-                                <td>
-                                    {{ $activity->category }}
-                                </td>
-
-                                <td>
-                                    {{ $activity->description ?? '-' }}
-                                </td>
-
-                                <td>
-                                    {{ $activity->activity_date?->format('d M Y') ?? '-' }}
-                                </td>
-
-                                <td>
-                                    {{ $activity->location }}
-                                </td>
-
-
-                                {{-- Aksi hanya untuk admin --}}
-
-                                @auth
-
-                                    @if (auth()->user()->role === 'admin')
-
-                                        <td>
-
-                                            <div class="activity-actions">
-
-                                                <a
-                                                    href="{{ route('kegiatan.edit', $activity) }}"
-                                                    class="btn-edit"
-                                                >
-                                                    Edit
-                                                </a>
-
-
-                                                <form
-                                                    action="{{ route('kegiatan.destroy', $activity) }}"
-                                                    method="POST"
-                                                    onsubmit="return confirm('Yakin ingin menghapus kegiatan ini?')"
-                                                >
-
-                                                    @csrf
-
-                                                    @method('DELETE')
-
-                                                    <button
-                                                        type="submit"
-                                                        class="btn-delete"
-                                                    >
-                                                        Hapus
-                                                    </button>
-
-                                                </form>
-
-                                            </div>
-
-                                        </td>
-
-                                    @endif
-
-                                @endauth
-
-                            </tr>
-
-                        @endforeach
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        @else
-
-            <div class="empty-activities">
-
-                <div class="empty-icon">
-                    🥋
-                </div>
+                <span class="section-subtitle">
+                    AGENDA & AKTIVITAS
+                </span>
 
                 <h2>
-                    Belum ada kegiatan
+                    Kegiatan Terbaru
                 </h2>
 
                 <p>
-                    Belum ada data kegiatan yang terdaftar.
+                    Ikuti perkembangan kegiatan
+                    UKM Taekwondo ITPLN.
                 </p>
-
-
-                {{-- Tombol tambah hanya untuk admin --}}
-
-                @auth
-
-                    @if (auth()->user()->role === 'admin')
-
-                        <a
-                            href="{{ route('kegiatan.create') }}"
-                            class="btn-primary"
-                        >
-                            Tambah Kegiatan
-                        </a>
-
-                    @endif
-
-                @endauth
 
             </div>
 
-        @endif
+
+            <div class="activities-grid">
+
+                @forelse ($events as $event)
+
+                    <article class="activity-card">
+
+                        @if ($event->banner_image)
+
+                            <a
+                                href="{{ route('kegiatan.show', $event->slug) }}"
+                                class="activity-image"
+                            >
+
+                                <img
+                                    src="{{ asset('storage/' . $event->banner_image) }}"
+                                    alt="{{ $event->title }}"
+                                >
+
+                            </a>
+
+                        @else
+
+                            <a
+                                href="{{ route('kegiatan.show', $event->slug) }}"
+                                class="activity-image activity-image-placeholder"
+                            >
+                                <span>
+                                    TAEKWONDO ITPLN
+                                </span>
+                            </a>
+
+                        @endif
+
+
+                        <div class="activity-body">
+
+                            <div class="activity-top">
+
+                                <span class="activity-status">
+
+                                    @switch($event->status)
+
+                                        @case('upcoming')
+                                            AKAN DATANG
+                                            @break
+
+                                        @case('ongoing')
+                                            SEDANG BERLANGSUNG
+                                            @break
+
+                                        @case('completed')
+                                            SELESAI
+                                            @break
+
+                                        @case('cancelled')
+                                            DIBATALKAN
+                                            @break
+
+                                        @default
+                                            {{ strtoupper($event->status) }}
+
+                                    @endswitch
+
+                                </span>
+
+
+                                <span class="activity-date">
+                                    {{ $event->date_start->format('d M Y') }}
+                                </span>
+
+                            </div>
+
+
+                            <h2 class="activity-title">
+
+                                <a href="{{ route('kegiatan.show', $event->slug) }}">
+                                    {{ $event->title }}
+                                </a>
+
+                            </h2>
+
+
+                            @if ($event->description)
+
+                                <p class="activity-description">
+
+                                    {{ \Illuminate\Support\Str::limit(
+                                        $event->description,
+                                        170
+                                    ) }}
+
+                                </p>
+
+                            @endif
+
+
+                            @if ($event->location)
+
+                                <p class="activity-location">
+                                    {{ $event->location }}
+                                </p>
+
+                            @endif
+
+
+                            <a
+                                href="{{ route('kegiatan.show', $event->slug) }}"
+                                class="text-link"
+                            >
+                                Lihat Detail →
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                @empty
+
+                    <div class="activities-empty-state">
+
+                        <h3>
+                            Belum Ada Kegiatan
+                        </h3>
+
+                        <p>
+                            Informasi kegiatan akan tampil
+                            setelah ditambahkan oleh pengurus.
+                        </p>
+
+                    </div>
+
+                @endforelse
+
+            </div>
+
+
+            @if ($events->hasPages())
+
+                <div class="activities-pagination">
+                    {{ $events->links() }}
+                </div>
+
+            @endif
+
+        </div>
 
     </div>
 
 </section>
 
 @endsection
-```

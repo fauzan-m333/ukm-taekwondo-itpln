@@ -4,36 +4,49 @@ namespace Database\Seeders;
 
 use App\Models\Athlete;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class AthleteSeeder extends Seeder
 {
     public function run(): void
     {
-        Athlete::create([
-            'name' => 'Fauzan',
-            'nim' => '202431146',
-            'gender' => 'Putra',
-            'category' => 'Kyorugi',
-            'weight_class' => '-68 Kg',
-            'achievement' => 'Juara 1 Kejuaraan Taekwondo',
-        ]);
+        $athletes = [
+            [
+                'name' => 'Fauzan',
+                'gender' => 'L',
+                'belt_level' => null,
+                'join_date' => null,
+                'status' => Athlete::STATUS_ACTIVE,
+                'bio' => 'Atlet UKM Taekwondo ITPLN.',
+            ],
+            [
+                'name' => 'Domiyyan',
+                'gender' => 'L',
+                'belt_level' => null,
+                'join_date' => null,
+                'status' => Athlete::STATUS_ACTIVE,
+                'bio' => 'Atlet UKM Taekwondo ITPLN.',
+            ],
+            [
+                'name' => 'Alexandra',
+                'gender' => 'P',
+                'belt_level' => null,
+                'join_date' => null,
+                'status' => Athlete::STATUS_ACTIVE,
+                'bio' => 'Atlet UKM Taekwondo ITPLN.',
+            ],
+        ];
 
-        Athlete::create([
-            'name' => 'Domiyyan',
-            'nim' => '123457',
-            'gender' => 'Putra',
-            'category' => 'Kyorugi',
-            'weight_class' => '-63 Kg',
-            'achievement' => 'Juara 2 Kejuaraan Taekwondo',
-        ]);
-
-        Athlete::create([
-            'name' => 'Alexandra',
-            'nim' => '123458',
-            'gender' => 'Putri',
-            'category' => 'Kyorugi',
-            'weight_class' => '-53 Kg',
-            'achievement' => 'Juara 3 Kejuaraan Taekwondo',
-        ]);
+        foreach ($athletes as $athlete) {
+            Athlete::updateOrCreate(
+                [
+                    'slug' => Str::slug($athlete['name']),
+                ],
+                [
+                    ...$athlete,
+                    'photo' => null,
+                ]
+            );
+        }
     }
 }

@@ -2,18 +2,23 @@
    MAIN CSS - TAEKWONDO ITPLN
 ======================================== */
 
+
 /* 1. Base Styles */
+@import url('base/variables.css');
 @import url('base/reset.css');
 @import url('base/typography.css');
+
 
 /* 2. Layout */
 @import url('layout/header.css');
 @import url('layout/footer.css');
 
+
 /* 3. Components */
 @import url('components/buttons.css');
 @import url('components/cards.css');
 @import url('components/forms.css');
+
 
 /* 4. Pages */
 @import url('pages/home.css');
@@ -21,4 +26,12 @@
 @import url('pages/activities.css');
 @import url('pages/schedule.css');
 @import url('pages/about.css');
+@import url('pages/news.css');
+@import url('pages/gallery.css');
 @import url('pages/admin.css');
+
+#prestasi,
+#galeri,
+#struktur {
+    scroll-margin-top: 120px;
+}
