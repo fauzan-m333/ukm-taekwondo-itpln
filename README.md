@@ -321,6 +321,10 @@ php artisan optimize:clear
 
 ![Halaman Prestasi UKM Taekwondo ITPLN](docs/screenshots/03-achievements.png)
 
+### Jadwal Latihan
+
+![Jadwal Latihan UKM Taekwondo ITPLN](docs/screenshots/04-schedule.png)
+
 Screenshot lainnya akan ditambahkan pada:
 
 ```text
@@ -328,7 +332,6 @@ docs/screenshots/
 ```
 
 Rencana dokumentasi visual:
-- Schedule page
 - Organization page
 - Gallery
 - Login
