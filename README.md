@@ -380,22 +380,6 @@ Pendekatan ini digunakan agar setiap tahap memiliki checkpoint stabil dan dapat 
 
 ---
 
-## 🐧 Deployment Lab
-
-Percobaan deployment Linux dipersiapkan menggunakan Kali Linux sebagai staging / deployment lab.
-
-Tujuan deployment lab:
-- memahami web server configuration;
-- PHP-FPM;
-- database service;
-- Linux permissions;
-- network testing;
-- deployment workflow.
-
-Public production deployment bersifat opsional dan dapat dikembangkan lebih lanjut menggunakan VPS, domain, dan HTTPS.
-
----
-
 ## 📈 Future Improvements
 
 - VPS deployment
@@ -425,7 +409,6 @@ Project ini menunjukkan pengalaman dalam:
 - Git workflow
 - Database recovery
 - Environment migration
-- Linux deployment preparation
 - Troubleshooting
 
 ---
