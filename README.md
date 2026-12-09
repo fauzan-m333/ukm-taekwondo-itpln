@@ -307,16 +307,19 @@ php artisan optimize:clear
 
 ---
 
-## 📸 Screenshots
+## 📸 Project Showcase
 
-Folder dokumentasi screenshot akan ditempatkan pada:
+### Homepage
+
+![Homepage UKM Taekwondo ITPLN](docs/screenshots/01-homepage.png)
+
+Screenshot lainnya akan ditambahkan pada:
 
 ```text
 docs/screenshots/
 ```
 
-Screenshot yang direkomendasikan:
-- Homepage
+Rencana dokumentasi visual:
 - Athlete page
 - Achievement page
 - Schedule page
